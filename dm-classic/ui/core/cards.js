@@ -6,6 +6,7 @@ import { A, FRAME, put, div, esc, motion } from './motion.js';
 import { sfx } from './sfx.js';
 import { iconGroup } from './effect-icons.js';
 import { cardInFamily } from '../../engine/races.js';
+import { rememberLoadedCard } from './loaded-cards.js';
 
 export const CIV = { light: '#D6C68C', water: '#5D7E95', darkness: '#4B4050', fire: '#9C4C3A', nature: '#5E7A46' };
 export const KANJI = { light: '光', water: '水', darkness: '闇', fire: '火', nature: '自' };
@@ -38,7 +39,13 @@ export function art(c) {
   if (artCache.has(key)) return artCache.get(key);
   const job = new Promise((res) => {
     if (!src) return res(null);
-    const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src;
+    const im = new Image();
+    im.onload = () => {
+      if (im.naturalWidth > 0 && c?.id) rememberLoadedCard({ id: c.id, name: nameOf(c.id), src });
+      res(im);
+    };
+    im.onerror = () => res(null);
+    im.src = src;
   }).then((im) => {
     const cv = document.createElement('canvas'); cv.width = ART_W; cv.height = ART_H;
     const x = cv.getContext('2d');
@@ -152,7 +159,10 @@ export function inspect(id, layer, extra = '') {
   A(box, [{ opacity: 0 }, { opacity: 1 }], FRAME * 2, { easing: 'steps(2)' });
   box.addEventListener('click', (e) => { e.stopPropagation(); box.remove(); });
   const img = box.querySelector('.insp img');
-  if (img) img.addEventListener('click', (e) => { e.stopPropagation(); zoomScan(src, nameOf(id), box); });
+  if (img) {
+    img.addEventListener('load', () => { if (img.naturalWidth > 0) rememberLoadedCard({ id, name: nameOf(id), src }); }, { once: true });
+    img.addEventListener('click', (e) => { e.stopPropagation(); zoomScan(src, nameOf(id), box); });
+  }
   return box;
 }
 /** Click the scan: it fills the screen; any click puts it back. From the grave panel it rises above the panel. */

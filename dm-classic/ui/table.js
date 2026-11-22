@@ -68,7 +68,9 @@ const STAGE_HTML = `
   <div class="col" style="top:18px;height:124px" data-label="Grave" id="opp-grave-col"></div>
   <div class="col" style="top:148px;height:124px" data-label="Deck" id="opp-deck-col"></div>
   <div class="col handcol" style="top:278px;height:176px" data-label="Hand"><div class="ostack" id="opp-hand"></div></div>
-  <div class="col handcol" style="top:460px;height:222px" data-label="Hand"><div class="hstack" id="my-hand"></div><div class="hhit" id="my-hand-hit"></div></div>
+  <div class="col handcol" style="top:460px;height:222px"><div class="hstack" id="my-hand"></div><div class="hhit" id="my-hand-hit"></div></div>
+  <button type="button" class="hand-toggle" id="hand-toggle" aria-pressed="false" aria-controls="hand-drawer">Hand ▲</button>
+  <div class="hand-drawer closed" id="hand-drawer" hidden aria-label="Expanded hand"></div>
   <div class="col" style="top:688px;height:124px" data-label="Deck" id="my-deck-col"></div>
   <div class="col" style="top:818px;height:124px" data-label="Grave" id="my-grave-col"></div>
   <div class="fx" id="fx"></div><div class="ov" id="ov"></div><div class="vignette"></div><div class="grain"></div>`;
@@ -143,6 +145,105 @@ export function createTable(host, ctl) {
     el.textContent = label;
     el.hidden = false;
   }
+
+  // ---------- Option 1 Bottom Fan Hand Drawer (FLIP move + auto-hide during drag) ----------
+  let handDrawerOpen = false;
+  const handToggleBtn = $('#hand-toggle');
+  const handDrawerEl = $('#hand-drawer');
+  function syncHandToggleLabel() {
+    const n = $('#my-hand')?.children.length || 0;
+    handToggleBtn.textContent = handDrawerOpen ? `Hand (${n}) ▼` : `Hand (${n}) ▲`;
+    handToggleBtn.setAttribute('aria-pressed', String(handDrawerOpen));
+    handToggleBtn.disabled = n === 0 && !handDrawerOpen;
+  }
+  function renderHandDrawer() {
+    if (!handDrawerOpen || !view) return;
+    const sideCards = [...$('#my-hand').children].filter((c) => c.dataset.iid && c.style.visibility !== 'hidden');
+    if (!sideCards.length) { setHandDrawer(false, { animate: false }); return; }
+    handDrawerEl.innerHTML = `<div class="hd-head"><span class="hd-title">Your Hand · ${sideCards.length}</span><button type="button" class="hd-close" data-hd-close>Close</button></div><div class="hd-row${sideCards.length > 4 ? ' scroll' : ''}"></div>`;
+    const row = handDrawerEl.querySelector('.hd-row');
+    for (const sc of sideCards) {
+      const iid = sc.dataset.iid;
+      const c = makeCard(defOf(iid), { w: 116, iid });
+      if (U.sel === iid) c.classList.add('sel');
+      row.appendChild(c);
+    }
+    syncHandToggleLabel();
+  }
+  function setHandDrawer(open, { animate = true } = {}) {
+    open = !!open;
+    if (open && (!$('#my-hand')?.children.length || presenting || endEdit || view?.status !== 'active')) open = false;
+    if (open === handDrawerOpen) {
+      handDrawerEl.classList.remove('drag-hide');
+      if (open) renderHandDrawer();
+      syncHandToggleLabel();
+      return;
+    }
+    const beforeRects = new Map();
+    if (animate && !motion.instant && !motion.reduce) {
+      const srcNodes = open ? [...$('#my-hand').children] : [...handDrawerEl.querySelectorAll('.hd-row > .card')];
+      for (const node of srcNodes) if (node.dataset.iid) beforeRects.set(node.dataset.iid, rel(node));
+    }
+    handDrawerOpen = open;
+    handDrawerEl.classList.remove('drag-hide');
+    stage.classList.toggle('hand-drawer-open', open);
+    if (open) {
+      closeMenu({ focus: false });
+      closeLog({ focus: false });
+      closeGraveList();
+      handDrawerEl.hidden = false;
+      handDrawerEl.classList.remove('closed');
+      renderHandDrawer();
+      sfx('swish');
+      if (beforeRects.size) {
+        for (const el of handDrawerEl.querySelectorAll('.hd-row > .card')) {
+          const from = beforeRects.get(el.dataset.iid);
+          if (!from) continue;
+          const to = rel(el);
+          el.style.transformOrigin = '0 0';
+          A(el, [{ translate: `${from.x - to.x}px ${from.y - to.y}px`, scale: from.w / to.w }, { translate: '0 0', scale: 1 }], 160, { fill: 'none' });
+        }
+      }
+    } else {
+      handDrawerEl.classList.add('closed');
+      handDrawerEl.hidden = true;
+      handDrawerEl.replaceChildren();
+      sfx('tock');
+      if (beforeRects.size) {
+        for (const el of $('#my-hand').children) {
+          const from = beforeRects.get(el.dataset.iid);
+          if (!from) continue;
+          const to = rel(el);
+          el.style.transformOrigin = '0 0';
+          A(el, [{ translate: `${from.x - to.x}px ${from.y - to.y}px`, scale: from.w / to.w }, { translate: '0 0', scale: 1 }], 150, { fill: 'none' });
+        }
+      }
+    }
+    syncHandToggleLabel();
+  }
+  handToggleBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (presenting || endEdit || !view || view.status !== 'active') return;
+    setHandDrawer(!handDrawerOpen, { animate: true });
+  });
+  handDrawerEl.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (U.swallow) { U.swallow = false; return; }
+    if (e.target.closest('[data-hd-close]')) { setHandDrawer(false, { animate: true }); return; }
+    const cardEl = e.target.closest('.hd-row > .card');
+    if (!cardEl) return;
+    const iid = cardEl.dataset.iid;
+    const sideEl = elOf(iid);
+    if (U.mode === 'free' && sideEl) {
+      const canAct = variantsFor(iid).length > 0 || acts().some((a) => a.type === 'charge' && a.card === iid);
+      if (canAct) {
+        setHandDrawer(false, { animate: true });
+        selectSource(sideEl);
+        return;
+      }
+    }
+    if (cardEl.dataset.key) inspect(cardEl.dataset.key, ov);
+  });
   const manaOrd = new Map(); let ORD = 0, GATHER = 0;
   const loc = new Map(); // iid -> rect where an animation left a card that is no longer drawn
   let sickLastDraw = new Set();
@@ -430,6 +531,8 @@ export function createTable(host, ctl) {
     if (!pre?.keepPiles) $('#opp-hand-n').textContent = 'Hand ' + hand(opp).length;
     $('#my-hand').replaceChildren(...hand(me).map((iid) => hide(cardFor(iid, { w: 90 }))));
     layoutHand(true);
+    syncHandToggleLabel();
+    if (handDrawerOpen) renderHandDrawer();
     $('#opp-name').textContent = ctl.names?.opp || 'Opponent';
     $('#turn-n').textContent = 'Turn ' + s.turn;
     $('#turn-w').textContent = s.winner !== null ? 'Match over' : s.active === me ? 'Your turn' : "Opponent's turn";
@@ -460,11 +563,11 @@ export function createTable(host, ctl) {
     if (!view || destroyed) return;
     const s = st();
     if (!s.attack) U.wantShield = null;
-    if (view.status !== 'active') { U.mode = 'over'; stage.dataset.mode = 'over'; setPrompt(null); syncClockForView(); return; }
+    if (view.status !== 'active') { U.mode = 'over'; stage.dataset.mode = 'over'; setPrompt(null); setHandDrawer(false, { animate: false }); syncClockForView(); return; }
     syncClockForView();
-    if (!view.isHumanTurn) { U.mode = 'wait'; stage.dataset.mode = 'wait'; setPrompt(s.pending ? 'Opponent is choosing…' : 'Opponent is thinking…'); return; }
-    if (s.pending) { U.mode = 'choose'; stage.dataset.mode = 'choose'; openChoice(); return; }
-    if (s.phase === 'untap') { U.mode = 'untap'; stage.dataset.mode = 'untap'; stage.classList.add('untapping'); setPrompt('Untap your cards · click or swipe across them'); untapButtons(); autoUntap(); return; }
+    if (!view.isHumanTurn) { U.mode = 'wait'; stage.dataset.mode = 'wait'; setHandDrawer(false, { animate: false }); setPrompt(s.pending ? 'Opponent is choosing…' : 'Opponent is thinking…'); return; }
+    if (s.pending) { U.mode = 'choose'; stage.dataset.mode = 'choose'; setHandDrawer(false, { animate: false }); openChoice(); return; }
+    if (s.phase === 'untap') { U.mode = 'untap'; stage.dataset.mode = 'untap'; setHandDrawer(false, { animate: false }); stage.classList.add('untapping'); setPrompt('Untap your cards · click or swipe across them'); untapButtons(); autoUntap(); return; }
     U.mode = 'free'; stage.dataset.mode = 'free';
     END_BTN.disabled = !acts().some((a) => a.type === 'endTurn');
     const must = !END_BTN.disabled ? '' : acts().some((a) => a.type === 'attack') ? ' · a creature must attack' : '';
@@ -937,6 +1040,16 @@ export function createTable(host, ctl) {
       try { stage.setPointerCapture(e.pointerId); } catch { /* */ }
       return;
     }
+    const dh = e.target.closest('#hand-drawer .hd-row > .card');
+    if (dh) {
+      const iid = dh.dataset.iid;
+      const sideEl = elOf(iid);
+      if (sideEl && (variantsFor(iid).length || acts().some((a) => a.type === 'charge' && a.card === iid))) {
+        const row = dh.parentElement;
+        U.drag = { el: sideEl, drawerEl: dh, fromDrawer: true, scrollable: row.scrollWidth > row.clientWidth + 4, x: e.clientX, y: e.clientY, ghost: null, id: e.pointerId };
+      }
+      return;
+    }
     const h = hit?.matches('#my-hand > .card') ? hit : null;
     if (h && (variantsFor(h.dataset.iid).length || acts().some((a) => a.type === 'charge' && a.card === h.dataset.iid))) U.drag = { el: h, x: e.clientX, y: e.clientY, ghost: null, id: e.pointerId };
   });
@@ -951,11 +1064,16 @@ export function createTable(host, ctl) {
     const d = U.drag;
     if (!d || e.pointerId !== d.id) return;
     const dx = (e.clientX - d.x) / motion.K, dy = (e.clientY - d.y) / motion.K;
+    if (!d.ghost && d.fromDrawer && d.scrollable && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+      U.drag = null;
+      return;
+    }
     if (!d.ghost && Math.hypot(dx, dy) > 8) {
       closeGraveList();
       if (U.sel || U.targets) cancelPay(true);
-      const r = rel(d.el);
-      d.r = r; d.ghost = put(makeCard(defOf(d.el.dataset.iid), { w: 90 }), r.x, r.y); d.ghost.style.zIndex = 8; d.el.style.visibility = 'hidden';
+      const r = rel(d.fromDrawer ? d.drawerEl : d.el);
+      if (d.fromDrawer) handDrawerEl.classList.add('drag-hide');
+      d.r = r; d.ghost = put(makeCard(defOf(d.el.dataset.iid), { w: 90 }), r.x, r.y); d.ghost.style.zIndex = 56; d.el.style.visibility = 'hidden';
       try { stage.setPointerCapture(e.pointerId); } catch { /* */ }
       const charge = acts().some((a) => a.type === 'charge' && a.card === d.el.dataset.iid);
       const playable = variantsFor(d.el.dataset.iid).length;
@@ -990,9 +1108,21 @@ export function createTable(host, ctl) {
       if (targeted.length) vars = targeted;
     } else vars = [];
     d.ghost.remove(); d.el.style.visibility = '';
-    if (e.type !== 'pointercancel' && inMana && charge) { cancelPay(true); send(charge); }
-    else if (e.type !== 'pointercancel' && vars.length) selectSource(d.el, vars);
-    else { nudge(d.el); cancelPay(); refreshMode(); }
+    if (e.type !== 'pointercancel' && inMana && charge) {
+      if (d.fromDrawer) setHandDrawer(false, { animate: false });
+      cancelPay(true); send(charge);
+    } else if (e.type !== 'pointercancel' && vars.length) {
+      if (d.fromDrawer) setHandDrawer(false, { animate: false });
+      selectSource(d.el, vars);
+    } else {
+      if (d.fromDrawer && handDrawerOpen) {
+        handDrawerEl.classList.remove('drag-hide');
+        nudge(d.drawerEl);
+        setPrompt(null);
+      } else {
+        nudge(d.el); cancelPay(); refreshMode();
+      }
+    }
   };
   stage.addEventListener('pointerup', endPointer);
   stage.addEventListener('pointercancel', endPointer);
@@ -1060,7 +1190,7 @@ export function createTable(host, ctl) {
     const inspector = [...ov.querySelectorAll(':scope > .inspect')].at(-1);
     const cardList = [...ov.querySelectorAll('.card-list:not([hidden])')].at(-1);
     const panel = ov.querySelector('.lg, .mp');
-    const target = duelEscapeTarget({ inspector, cardList, panel, editor: endEdit });
+    const target = duelEscapeTarget({ inspector, cardList, panel, editor: endEdit, handDrawer: handDrawerOpen });
     if (target === 'inspector') inspector.remove();
     else if (target === 'cardList') {
       if (cardList === graveList) closeGraveList(true);
@@ -1072,6 +1202,7 @@ export function createTable(host, ctl) {
       }
     } else if (target === 'panel') { if (panel.classList.contains('lg')) closeLog(); else closeMenu(); }
     else if (target === 'editor') finishEndEdit(false);
+    else if (target === 'handDrawer') setHandDrawer(false, { animate: true });
     else openMenu();
   };
   addEventListener('keydown', onKey, true);
@@ -1198,6 +1329,7 @@ export function createTable(host, ctl) {
   function openMenu() {
     if (endEdit || destroyed) return;
     if (ov.querySelector('.mp')) { closeMenu(); return; }
+    setHandDrawer(false, { animate: false });
     closeLog({ focus: false });
     closeGraveList();
     const panel = put(div('mp mpC', menuHtml(S, { open: 0, active: view?.status === 'active' })), 40, 120, ov);
@@ -1255,6 +1387,7 @@ export function createTable(host, ctl) {
   function openLog() {
     if (endEdit || destroyed) return;
     if (ov.querySelector('.lg')) { closeLog(); return; }
+    setHandDrawer(false, { animate: false });
     closeMenu({ focus: false });
     closeGraveList();
     shownNew = unread; unread = 0;

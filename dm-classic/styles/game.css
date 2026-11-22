@@ -283,6 +283,32 @@ button { font-family: inherit; }
 .cues-static .turn-clock.crit { animation: none; }
 .opp-status { font: 600 9px/1 var(--f-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--parch-2); background: rgba(42,33,25,.8); padding: 2px 5px; box-shadow: 0 0 0 1px var(--gold-lo); }
 .opp-status[hidden] { display: none; }
+/* Option 1 Bottom Fan Hand Drawer (approved 2026-11-23). */
+.hand-toggle { position: absolute; left: 416px; top: 458px; width: 106px; height: 22px; z-index: 47; border: 0; padding: 0 6px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px; cursor: pointer;
+  font: 600 10px/1 var(--f-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--g-ink);
+  background: linear-gradient(#DCC186, #A8894F); clip-path: var(--notch);
+  box-shadow: inset 0 -2px 0 #6E5427, inset 0 0 0 2px var(--g-ink); }
+.hand-toggle[aria-pressed="true"] { background: var(--ox); color: var(--cream); box-shadow: inset 0 -2px 0 var(--ox-2), inset 0 0 0 2px var(--gold); }
+.hand-toggle[disabled] { opacity: .4; cursor: default; }
+.stage.hand-drawer-open #my-hand, .stage.hand-drawer-open #my-hand-hit { visibility: hidden; pointer-events: none; }
+.hand-drawer { position: absolute; left: 12px; right: 12px; bottom: 14px; z-index: 48; padding: 10px 12px 12px;
+  background: rgba(24, 18, 13, .95); box-shadow: 0 0 0 2px var(--gold-lo), 0 0 0 4px var(--g-ink);
+  display: grid; gap: 8px; pointer-events: auto;
+  transition: translate 160ms var(--ease), opacity 140ms ease-out; }
+.hand-drawer.closed, .hand-drawer.drag-hide { translate: 0 240px; opacity: 0; pointer-events: none; }
+.hand-drawer[hidden] { display: none; }
+.hd-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.hd-title { font: 600 11px/1 var(--f-ui); letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+.hd-close { font: 600 10px/1 var(--f-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--parch); background: var(--g-ink);
+  border: 0; padding: 5px 9px; box-shadow: inset 0 0 0 1px var(--gold-lo); cursor: pointer; }
+.hd-row { display: flex; gap: 8px; align-items: flex-end; overflow-x: auto; overscroll-behavior-x: contain; padding: 4px 2px 4px;
+  scrollbar-width: thin; scrollbar-color: var(--gold-lo) transparent; touch-action: none; }
+.hd-row.scroll { touch-action: pan-x; }
+.hd-row > .card { cursor: pointer; flex: none; touch-action: none; }
+.hd-row.scroll > .card { touch-action: pan-x; }
+.hd-row > .card.sel { filter: drop-shadow(0 0 6px var(--gold)); translate: 0 -4px; }
+.cues-static .hand-drawer { transition: none; }
 .origin.result { width: 220px; pointer-events: auto; z-index: 57; }
 .origin .acts { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
 .origin .acts span.sec { background: none; color: var(--g-ink); box-shadow: inset 0 0 0 1px var(--gold-lo); }

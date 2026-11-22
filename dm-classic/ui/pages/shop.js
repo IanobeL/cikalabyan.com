@@ -373,6 +373,7 @@ async function coins(from, to, n = 10) {
   await wait(600 + n * 50);
 }
 let buying = false;
+let cashierPlayed = false;
 function buyAgain(p) {
   return () => {
     const current = service().find((item) => item.id === p.id);
@@ -388,10 +389,16 @@ async function buy(p, { skipBuyMotion = false } = {}) {
     purse();
     finishShelf();
     const historical = HIST.products.find((h) => h.id === p.set);
-    if (!skipBuyMotion) {
+    const runCashier = !skipBuyMotion && !cashierPlayed;
+    cashierPlayed = true;
+    if (runCashier) {
       await playBuyMotion(motion.ov, { kind: p.kind, name: p.kind === 'single' ? nameOf(Object.keys(p.cards)[0]) : p.name,
         code: p.set || 'PRACTICE', paid: r.paid, img: historical?.img ? url('design/' + historical.img) : null,
         cardId: p.kind === 'booster' ? Object.values(p.pool || {}).flat().slice(-1)[0] : Object.keys(p.cards)[0] });
+    } else if (!r.packIds?.length) {
+      sfx('coin');
+      F.stamp(`-${r.paid.toLocaleString()} G`, 270, 300, '', motion.ov);
+      setTimeout(() => motion.ov.querySelectorAll('.stamp').forEach((s) => s.remove()), 700);
     }
     buying = false;
     if (r.packIds?.length) { const pack = prof().unopened.find((x) => x.id === r.packIds[0]); await openPack(motion.ov, { name: p.name, again: buyAgain(p), code: p.set || (p.id.startsWith('year-pack-') ? p.id : 'PRACTICE'), drawn: pack.codes.map((id) => ({ id, rarity: card(id)?.printings?.[0]?.rarity || 'C' })), price: p.price + ' G', onReveal: () => shop.reveal(P.id, { requestId: crypto.randomUUID(), packId: pack.id }) }); }
