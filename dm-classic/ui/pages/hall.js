@@ -11,6 +11,7 @@ import * as Match from '../../services/match-session.js';
 import { rollCasual, customOpponent, opponentDecks, matchOptionsFor } from '../../services/opponents.js';
 import * as Tour from '../../services/tournament.js';
 import { boot, go, mountStage, fatal } from '../core/boot.js';
+import { hideLoader } from '../core/loader.js';
 import { AVATARS, CELL, drawAvatarAt, T, mix } from '../art/avatars.js';
 import { NEW, hash } from '../art/town-art.js';
 import { bindEscape } from '../core/esc-back.js';
@@ -366,3 +367,4 @@ $('#panel').addEventListener('click', async (e) => {
 $('#door').addEventListener('click', () => go('town', { at: S.screen === 'tourney' ? 'colosseum' : 'duel' }));
 recordReturn();
 show(Q0.get('screen') || (streetChallenge ? 'custom' : 'hall'), streetChallenge);
+hideLoader(stage);

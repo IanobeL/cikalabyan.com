@@ -54,9 +54,11 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(38px, 6vw
 code { font: 12px ui-monospace, monospace; }
 
 /* ---------- the stage (game world) ---------- */
+.stage, .stage * { -webkit-tap-highlight-color: transparent; }
 .stage { position: absolute; left: 0; top: 0; width: 540px; height: 960px; transform-origin: 0 0; overflow: hidden; background: #241D17; color: var(--parch); font-family: var(--f-ui); user-select: none; -webkit-user-select: none; touch-action: none;
   box-shadow: inset 0 0 0 3px var(--g-ink), inset 0 0 0 5px var(--gold-lo), inset 0 0 0 7px var(--g-ink); }
-#world { position: absolute; inset: 0; width: 540px; height: 960px; image-rendering: pixelated; image-rendering: crisp-edges; cursor: pointer; }
+#world { position: absolute; inset: 0; width: 540px; height: 960px; image-rendering: pixelated; image-rendering: crisp-edges; cursor: pointer; outline: none; touch-action: none; -webkit-tap-highlight-color: transparent; }
+#world:focus-visible { outline: 2px solid var(--gold); outline-offset: -4px; }
 .grain { position: absolute; inset: 0; pointer-events: none; z-index: 60; opacity: .45; mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .16  0 0 0 0 .12  0 0 0 0 .07  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
 .vignette { position: absolute; inset: 0; pointer-events: none; z-index: 20; background: radial-gradient(85% 58% at 50% 52%, transparent 52%, rgba(12, 8, 4, .62)); }

@@ -3,6 +3,8 @@
 import { AVATARS, HEROES, WALK, CELL, drawAvatarAt, drawAvatar, avatarInfo, T, mix } from '../art/avatars.js';
 import { NEW, TS, BAYER, hash, renderGround, tree, bush, lampPost, bench, barrel, crate, flowerBed, signpost, fountain, building, cardSaloon, bollard, harbourHut, boat, binSprite, foldedMapIcon, townMapBoard } from '../art/town-art.js';
 import { boot, go, PAGES, heroOf, mountStage, fatal, url } from '../core/boot.js';
+import { hideLoader } from '../core/loader.js';
+import { grantStarterDecks } from '../../services/starter-decks.js';
 import { openPack } from '../core/pack-opening.js';
 import { motion } from '../core/motion.js';
 import { SFX as mapSfx } from '../core/sfx.js';
@@ -15,11 +17,14 @@ import { MAP_COLS as COLS, MAP_ROWS as ROWS, spotParam, parseSpot } from '../cor
 import { restoreFromFile } from '../core/save-recovery.js';
 
 const $ = (s) => document.querySelector(s);
+const stageEl = $('#stage');
+mountStage(stageEl);
+stageEl.classList.add('bk-1');
 PAGES.casino = 'casino.html';
 const FRAME = 83;
 // Light follows the device clock by default: afternoon 06:00–16:59, evening (lamps lit) 17:00–05:59.
 const clockLight = () => { const h = new Date().getHours(); return h >= 6 && h < 17 ? 'day' : 'eve'; };
-const G = await boot().catch((err) => { fatal(document.getElementById('stage'), err); throw err; });
+const G = await boot().catch((err) => { fatal(stageEl, err); throw err; });
 await import(url('design/shop-data.js'));
 const prof0 = G.profile();
 const VIEWER = (() => { try { return JSON.parse(localStorage.getItem('dm-classic.table-settings.v1') || '{}'); } catch { return {}; } })();
@@ -399,7 +404,7 @@ const world = $('#world');
 world.addEventListener('pointerdown', (e) => {
   if (operation) { finishOperation(); return; }
   if (S.mode !== 'walk') return;
-  world.focus({ preventScroll: true });
+  if (e.pointerType !== 'touch') world.focus({ preventScroll: true });
   const r = world.getBoundingClientRect(), sx = (e.clientX - r.left) * 540 / r.width, sy = (e.clientY - r.top) * 960 / r.height;
   const wx = cam.x + sx / S.zoom, wy = cam.y + sy / S.zoom;
   const tx = Math.floor(wx / TS), ty = Math.floor(wy / TS);
@@ -967,6 +972,7 @@ $('#create').addEventListener('click', (e) => {
     if (!v) { $('#cname').focus(); SFX.play('tock'); return; }
     const p = G.store.createProfile(v);
     G.store.updateProfile(p.id, (x) => { x.settings.hero = createSel; });
+    grantStarterDecks(G.store, p.id, G.products, G.cardRegistry);
     G.store.selectProfile(p.id); G.profileId = p.id;
     S.name = v; setHero(createSel); placeActor(player, player.tx, player.ty); hud();
   }
@@ -986,9 +992,6 @@ function drawCreate() {
 }
 
 // ---------- the real profile: HUD, rooms behind the doors ----------
-const stageEl = $('#stage');
-mountStage(stageEl);
-stageEl.classList.add('bk-1');
 function setHero(code) { S.hero = code; player.code = code; createSel = code; }
 function hud() {
   const p = G.profile();
@@ -1037,11 +1040,12 @@ function saving() {
 }
 const SET_KEY = 'dm-classic.table-settings.v1';
 function settingsHtml() {
-  const v = { back: 1, arena: 1, speed: '1', sound: true, ...VIEWER };
+  const v = { back: 1, arena: 1, speed: '1', sound: true, tapToCharge: true, turnTimer: 60, ...VIEWER };
   const seg = (k, opts) => `<div class="opens setrow">${opts.map(([val, t]) => `<button type="button" data-a="set" data-k="${k}" data-v="${val}" aria-pressed="${String(v[k]) === String(val)}">${t}</button>`).join('')}</div>`;
   return `<p class="rp">Card back</p>${seg('back', [[1, 'Oxblood crest'], [2, 'Navy heraldry'], [3, 'Forest ledger'], [4, 'Walnut inlay']])}
     <p class="rp">Table surface</p>${seg('arena', [[1, 'Baize study'], [2, 'Library walnut'], [3, 'Oxblood leather'], [4, 'Castle flagstone']])}
-    <p class="rp">Speed · sound</p>${seg('speed', [['1', '1×'], ['2', '2×'], ['instant', 'Instant']])}${seg('sound', [[true, 'Sound on'], [false, 'Off']])}`;
+    <p class="rp">Speed · sound</p>${seg('speed', [['1', '1×'], ['2', '2×'], ['instant', 'Instant']])}${seg('sound', [[true, 'Sound on'], [false, 'Off']])}
+    <p class="rp">Tap mana to charge · turn timer</p>${seg('tapToCharge', [[true, 'Tap mana: On'], [false, 'Off']])}${seg('turnTimer', [[0, 'Off'], [60, '60s'], [90, '90s'], [120, '120s']])}`;
 }
 let room = null;
 function enterRoom(kind) {
@@ -1071,7 +1075,7 @@ const ROOM_ACTS = {
   },
   set(b) {
     const k = b.dataset.k, raw = b.dataset.v;
-    VIEWER[k] = raw === 'true' ? true : raw === 'false' ? false : (k === 'back' || k === 'arena') ? Number(raw) : raw;
+    VIEWER[k] = raw === 'true' ? true : raw === 'false' ? false : (k === 'back' || k === 'arena' || k === 'turnTimer') ? Number(raw) : raw;
     try { localStorage.setItem(SET_KEY, JSON.stringify(VIEWER)); } catch { /* private window */ }
     if (k === 'sound') SFX.enabled = VIEWER.sound;
     renderPanel(settingsHtml());
@@ -1139,4 +1143,8 @@ function loop(now) {
   drawCreate();
   requestAnimationFrame(loop);
 }
-document.fonts.ready.then(() => requestAnimationFrame(loop));
+document.fonts.ready.then(() => {
+  draw();
+  hideLoader(stageEl);
+  requestAnimationFrame(loop);
+});

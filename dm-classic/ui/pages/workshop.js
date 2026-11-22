@@ -1,6 +1,8 @@
 // The Workshop page: fills the approved deck builder (layout B) with the real collection and decks, then loads it.
-import { boot, go, viewerSettings, url, fatal } from '../core/boot.js';
+import { boot, go, mountStage, viewerSettings, url, fatal } from '../core/boot.js';
 import { saveDeck, deleteDeck } from '../../services/deck-library.js';
+
+mountStage(document.getElementById('stage'));
 
 const RACE = (G, c) => (c.races || []).map((r) => G.races[r]?.ja || r);
 function cardModel(G, c) {

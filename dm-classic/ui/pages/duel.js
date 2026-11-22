@@ -4,6 +4,8 @@ import * as Match from '../../services/match-session.js';
 import * as E from '../../engine/index.js';
 import { PERSONALITIES } from '../../ai/index.js';
 import { boot, go, mountStage, fatal, url } from '../core/boot.js';
+import { hideLoader } from '../core/loader.js';
+import { createLocalTransport } from '../../services/match-transport.js';
 import { motion, A, wait, put, div, esc, FRAME } from '../core/motion.js';
 import { sfx } from '../core/sfx.js';
 import { thinkDelay } from '../core/pacing.js';
@@ -18,7 +20,7 @@ mountDeckPlateStyles();
 const Q = new URLSearchParams(location.search);
 const RANKN = { rookie: 'Rookie', regular: 'Regular', shop_champion: 'Shop Champion', legend: 'Legend' };
 
-let G, table = null, aiToken = 0;
+let G, table = null, transport = null;
 const matchId = Q.get('match');
 let announcing = false, leaving = false;
 function pageEscape() { return bindEscape({
@@ -78,34 +80,17 @@ function rememberTempo(request, action) {
   if (['charge', 'main', 'attack'].includes(request.view.phase)
     && !['charge', 'tapMana', 'untapMana'].includes(action.type)) tempo.planned = true;
 }
-async function runAI() {
-  const token = ++aiToken;
-  while (token === aiToken) {
-    const request = Match.getAIRequest(G.store, G.profileId, matchId);
-    if (!request) return;
-    let action;
-    const t0 = performance.now();
-    try { action = await think(request); } catch (err) { table?.logStep({ actor: 'ai', action, error: err }); console.error(err); return; }
-    if (token !== aiToken || !table) return;
-    const delay = thinkDelay(pacingInput(request, action));
-    const ms = Math.max(0, delay - (performance.now() - t0));
-    // wait() scales animation time; tempo has already applied the table speed.
-    await wait(ms * motion.speed * (motion.reduce ? 4 : 1));
-    if (token !== aiToken || !table) return;
-    let res;
-    try { res = Match.applyAIAction(G.store, G.profileId, matchId, action, { expectedStep: request.step }); }
-    catch (err) { table.logStep({ actor: 'ai', action, error: err }); console.error(err); return; }
-    table.logStep({ actor: 'ai', action, res });
-    await table.present(res, res.ok ? res.events : []);
-    if (!res.ok) { console.warn('AI action rejected', res.reason); return; }
-    rememberTempo(request, action);
-    await wait(140);
-  }
+async function pacingDelay(request, action, elapsedMs, fixedMs = null) {
+  if (fixedMs !== null) { await wait(fixedMs); return; }
+  const delay = thinkDelay(pacingInput(request, action));
+  const ms = Math.max(0, delay - elapsedMs);
+  // wait() scales animation time; tempo has already applied the table speed.
+  await wait(ms * motion.speed * (motion.reduce ? 4 : 1));
 }
 
 // ---------- leaving: back to where the duel was started ----------
 function stopDuel() {
-  aiToken++;
+  transport?.destroy(); transport = null;
   table?.destroy(); table = null;
   worker?.terminate(); worker = null;
 }
@@ -168,35 +153,37 @@ try {
   // Completed saves retain history, not a resumable board. Feed tournament results on return.
   if (saved.summary) { leave(); throw new Error('No match.'); }
   if (Q.get('vs') === '1' && saved.step === 0) {
+    hideLoader(stage, { instant: true });
     announcing = true;
     await vs(saved, p);
     announcing = false;
   }
   // Drop ?vs=1 so a reload resumes without replaying the announcement.
   if (Q.get('vs')) { Q.delete('vs'); history.replaceState(null, '', location.pathname + '?' + Q.toString()); }
-  if (!leaving) table = createTable(stage, {
-    names: { opp: oppName(saved) },
-    dispatch: async (action) => {
-      let res;
-      try { res = Match.dispatchMatch(G.store, G.profileId, matchId, action, { expectedStep: step() }); }
-      catch (err) { console.error(err); return { ok: false, reason: err.message }; }
-      if (!res.ok) return res;
-      await table.present(res, res.events);
-      runAI();
-      return res;
-    },
-    surrender: async () => {
-      aiToken++;
-      const res = Match.surrenderMatch(G.store, G.profileId, matchId, { expectedStep: step() });
-      await table.present(res, []);
-      return res;
-    },
-    leave
-  });
+  if (!leaving) {
+    transport = createLocalTransport({
+      store: G.store,
+      profileId: G.profileId,
+      matchId,
+      think,
+      pacingDelay,
+      rememberTempo,
+      onView: (res, events) => table?.present(res, events),
+      onPresence: (_state, label) => table?.setOpponentStatus(label),
+      onLog: (entry) => table?.logStep(entry)
+    });
+    table = createTable(stage, {
+      names: { opp: oppName(saved) },
+      isRemote: transport.isRemote,
+      dispatch: (action) => transport.dispatch(action),
+      surrender: () => transport.surrender(),
+      leave
+    });
+  }
   if (!leaving) {
     stopEscape(); stopEscape = pageEscape();
-    await table.present(Match.resumeMatch(G.store, G.profileId, matchId), []);
+    await transport.start();
+    hideLoader(stage);
     ensureWorker().catch((err) => console.error(err));
-    runAI();
   }
 } catch (err) { if (String(err.message) !== 'No match.') fatal(stage, err); }

@@ -1,5 +1,6 @@
 // Approved Casino screens. Services commit first; motions only present their receipts.
 import { boot, go, mountStage, fatal, viewerSettings } from '../core/boot.js';
+import { hideLoader } from '../core/loader.js';
 import { makeCard, nameOf } from '../core/cards.js';
 import { motion, A, wait, skip, cancelAll, esc } from '../core/motion.js';
 import { SFX } from '../core/sfx.js';
@@ -388,6 +389,7 @@ try {
     betBoard = betting.board(pid());
     preferences(); await document.fonts.load('14px "Jacquard 24"'); await document.fonts.ready; openPage('hub');
     stage.dataset.ready = 'true';
+    hideLoader(stage);
     setInterval(() => {
       if (busy || document.hidden) return;
       try {

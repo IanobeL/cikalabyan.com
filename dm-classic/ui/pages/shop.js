@@ -8,6 +8,7 @@ import { newFilter, filterCards, wireFilters, binderFilters, filterSummary } fro
 import { SFX, sfx } from '../core/sfx.js';
 import * as F from '../core/fx.js';
 import { boot, go, heroOf, mountStage, fatal, url, viewerSettings } from '../core/boot.js';
+import { hideLoader } from '../core/loader.js';
 import { drawAvatarAt, T, mix } from '../art/avatars.js';
 import { NEW, hash } from '../art/town-art.js';
 
@@ -51,7 +52,18 @@ const purse = () => { $('#purse').textContent = prof().currency.toLocaleString()
 const sc = $('#scene'), g = sc.getContext('2d');
 g.imageSmoothingEnabled = false;
 const boxes = {};
-await Promise.all(HIST.products.slice(0, 40).map((p) => new Promise((r) => { const im = new Image(); im.onload = () => { boxes[p.id] = im; r(); }; im.onerror = r; im.src = url('design/' + p.img); })));
+let boxArtDirty = false;
+for (const p of HIST.products.slice(0, 40)) {
+  const im = new Image();
+  im.onload = () => {
+    boxes[p.id] = im;
+    if (!boxArtDirty) {
+      boxArtDirty = true;
+      requestAnimationFrame(() => { boxArtDirty = false; drawScene(); });
+    }
+  };
+  im.src = url('design/' + p.img);
+}
 function rect(x, y, w, h, c) { g.fillStyle = c; g.fillRect(x, y, w, h); }
 function drawScene(frame = 1) {
   // back wall: vertical wainscot planks, a plaster band, beams
@@ -65,9 +77,13 @@ function drawScene(frame = 1) {
   for (let row = 0; row < 3; row++) {
     const y = 22 + row * 18;
     for (let i = 0; i < 9; i++) {
-      const id = ids[(row * 9 + i) % ids.length];
       const x = 6 + i * 12;
-      g.drawImage(boxes[id], x, y, 10, 14);
+      if (ids.length) {
+        const id = ids[(row * 9 + i) % ids.length];
+        g.drawImage(boxes[id], x, y, 10, 14);
+      } else {
+        rect(x, y, 10, 14, [T.ox, T.navy, T.forest][(row + i) % 3]);
+      }
       rect(x, y, 10, 1, 'rgba(243,233,207,.25)');
     }
     rect(4, y + 14, 110, 3, NEW.wood); rect(4, y + 14, 110, 1, mix(NEW.wood, T.gold, 0.3)); rect(4, y + 17, 110, 1, NEW['wood-lo']);
@@ -361,10 +377,10 @@ function buyAgain(p) {
   return () => {
     const current = service().find((item) => item.id === p.id);
     const reason = !current ? 'No longer on sale' : prof().currency < current.price ? 'Not enough gold' : '';
-    return { label: `Buy again · ${(current?.price ?? p.price).toLocaleString()} G`, disabled: !!reason, reason, run: () => buy(current) };
+    return { label: `Buy again · ${(current?.price ?? p.price).toLocaleString()} G`, disabled: !!reason, reason, run: () => buy(current, { skipBuyMotion: true }) };
   };
 }
-async function buy(p) {
+async function buy(p, { skipBuyMotion = false } = {}) {
   if (buying || motion.ov.dataset.opening) return;
   buying = true;
   try {
@@ -372,9 +388,11 @@ async function buy(p) {
     purse();
     finishShelf();
     const historical = HIST.products.find((h) => h.id === p.set);
-    await playBuyMotion(motion.ov, { kind: p.kind, name: p.kind === 'single' ? nameOf(Object.keys(p.cards)[0]) : p.name,
-      code: p.set || 'PRACTICE', paid: r.paid, img: historical?.img ? url('design/' + historical.img) : null,
-      cardId: p.kind === 'booster' ? Object.values(p.pool || {}).flat().slice(-1)[0] : Object.keys(p.cards)[0] });
+    if (!skipBuyMotion) {
+      await playBuyMotion(motion.ov, { kind: p.kind, name: p.kind === 'single' ? nameOf(Object.keys(p.cards)[0]) : p.name,
+        code: p.set || 'PRACTICE', paid: r.paid, img: historical?.img ? url('design/' + historical.img) : null,
+        cardId: p.kind === 'booster' ? Object.values(p.pool || {}).flat().slice(-1)[0] : Object.keys(p.cards)[0] });
+    }
     buying = false;
     if (r.packIds?.length) { const pack = prof().unopened.find((x) => x.id === r.packIds[0]); await openPack(motion.ov, { name: p.name, again: buyAgain(p), code: p.set || (p.id.startsWith('year-pack-') ? p.id : 'PRACTICE'), drawn: pack.codes.map((id) => ({ id, rarity: card(id)?.printings?.[0]?.rarity || 'C' })), price: p.price + ' G', onReveal: () => shop.reveal(P.id, { requestId: crypto.randomUUID(), packId: pack.id }) }); }
     openSheet(p.set ? 'hist:' + p.set : 'svc:' + p.id);
@@ -438,3 +456,4 @@ purse();
 const Q = new URLSearchParams(location.search);
 setTab(Q.get('tab') || 'shelf');
 if (Q.get('open')) openSheet(Q.get('open'));
+hideLoader(stage);

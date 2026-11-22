@@ -16,6 +16,7 @@ import { clampEndPos as clampPosition, createEndturnEditor } from './core/endtur
 import { END_KEY_DEFAULT, judgeEndKey, sameKey, validEndKey, keyLabel, menuHtml, menuSummaryHtml, logHtml, logRowsHtml, KEY_MESSAGES } from './core/table-menu.js';
 import { logEntry, logError, pushLog, logJsonLines, logText, logFileName, mistakeRateText } from './core/debug-log.js';
 import { duelEscapeTarget } from './core/duel-escape.js';
+import { createTurnClock, safeTimeoutAction, TURN_TIMER_DEFAULT } from '../services/turn-clock.js';
 
 const PHASES = ['untap', 'draw', 'charge', 'main', 'attack', 'end'];
 const PHASE_LABEL = ['Untap', 'Draw', 'Charge', 'Main', 'Attack', 'End'];
@@ -33,7 +34,7 @@ const PROMPT = {
 };
 const SETTINGS_KEY = 'dm-classic.table-settings.v1';
 const DEFAULTS = { back: 1, arena: 1, orient: 'up', manaSide: 'right', speed: '1', reduce: null,
-  autoUntapMana: false, autoUntapBattle: false, volume: 100, autoDraw: true, autoDrawEffect: true, swipe: true, pay: 'manual', dressing: 'full', tilt: true, endPos: null, endKey: END_KEY_DEFAULT };
+  autoUntapMana: false, autoUntapBattle: false, volume: 100, autoDraw: true, autoDrawEffect: true, swipe: true, tapToCharge: true, pay: 'manual', turnTimer: TURN_TIMER_DEFAULT, dressing: 'full', tilt: true, endPos: null, endKey: END_KEY_DEFAULT };
 // Table dressing: light keeps frames, full adds lamp and props; tilt has its own toggle.
 const DRESSING = { full: ['light', 'props', 'frames'], light: ['frames'], off: [] };
 
@@ -52,9 +53,10 @@ const STAGE_HTML = `
   <div class="zone opp" style="top:18px;height:124px" data-label="Mana"><div class="mrow" id="opp-mana"></div></div>
   <div class="zone opp" style="top:148px;height:124px" data-label="Shields"><div class="row shields" id="opp-shields"></div></div>
   <div class="zone opp" style="top:278px;height:132px" data-label="Battle zone"><div class="row battle" id="opp-battle"></div>
-    <div class="oppid" id="oppid">${F.CREST_OPP}<span id="opp-name"></span><small id="opp-hand-n">Hand 0</small></div></div>
+    <div class="oppid" id="oppid">${F.CREST_OPP}<span id="opp-name"></span><small id="opp-hand-n">Hand 0</small><span class="opp-status" id="opp-status" hidden></span></div></div>
   <div class="band" style="top:460px;height:40px">
     <div class="turn"><span class="t-n" id="turn-n">Turn 1</span><span class="t-w" id="turn-w"></span></div>
+    <span class="turn-clock" id="turn-clock" hidden aria-label="Turn countdown">01:00</span>
     <ol class="phases" id="phases">${PHASE_LABEL.map((p) => `<li>${p}</li>`).join('')}</ol>
     <div class="bprompt" id="bprompt" hidden></div>
     <div class="mbar"><button type="button" class="tbtn" id="tmenu" aria-pressed="false">Menu</button><button type="button" class="tbtn" id="tlog" aria-pressed="false">Log<i class="dot" hidden></i></button></div>
@@ -88,6 +90,59 @@ export function createTable(host, ctl) {
   let view = null, me = 0, opp = 1, presenting = false, destroyed = false;
   const U = { mode: 'wait', sel: null, paid: [], variants: [], chip: null, untapped: new Set(), picks: [], swipe: null, swallow: false, drag: null, arrow: null, targets: null };
   U.deferred = []; U.unbroken = new Map(); U.broken = new Set(); U.shieldOrder = [[], []];
+
+  // ---------- multiplayer prep: turn / choice countdown clock & opponent presence ----------
+  let lastClockKey = null, lastCritSec = null;
+  function renderClock(snap) {
+    const el = $('#turn-clock');
+    if (!el) return;
+    if (!snap.enabled || !view || view.status !== 'active') { el.hidden = true; return; }
+    el.hidden = false;
+    el.textContent = snap.text;
+    el.classList.toggle('warn', snap.warning && !snap.critical);
+    el.classList.toggle('crit', snap.critical);
+    if (snap.critical && snap.running && view?.isHumanTurn && snap.remainingSec !== lastCritSec) {
+      lastCritSec = snap.remainingSec;
+      sfx('tock');
+    } else if (!snap.critical) {
+      lastCritSec = null;
+    }
+  }
+  const clock = createTurnClock({
+    limitSec: ctl.clockLimitSec ?? S.turnTimer,
+    onTick: renderClock,
+    onTimeout: (snap) => {
+      if (destroyed || !view || view.status !== 'active') return;
+      if (typeof ctl.onTimeout === 'function') { ctl.onTimeout(snap); return; }
+      if (!myTurnToDecide()) return;
+      const fallback = safeTimeoutAction(view);
+      if (fallback) {
+        toast('Time up');
+        cancelPay(true);
+        send(fallback);
+      }
+    }
+  });
+  function syncClockForView() {
+    if (destroyed || !view || view.status !== 'active') { lastClockKey = null; clock.stop(); return; }
+    if (ctl.isRemote) return; // Remote PvP server drives clock via table.syncClock().
+    const s = st();
+    const actor = s.pending ? s.pending.player : s.active;
+    const key = `${view.id}:${s.turn}:${s.active}:${s.pending ? s.pending.kind + ':' + s.pending.player + ':' + (view.step ?? 0) : 'free'}`;
+    if (key !== lastClockKey) {
+      lastClockKey = key;
+      clock.start(actor, ctl.clockLimitSec ?? S.turnTimer);
+    }
+    if (presenting || endEdit || endEditRequested) clock.pause();
+    else clock.resume();
+  }
+  function setOpponentStatus(label) {
+    const el = $('#opp-status');
+    if (!el) return;
+    if (!label) { el.hidden = true; el.textContent = ''; return; }
+    el.textContent = label;
+    el.hidden = false;
+  }
   const manaOrd = new Map(); let ORD = 0, GATHER = 0;
   const loc = new Map(); // iid -> rect where an animation left a card that is no longer drawn
   let sickLastDraw = new Set();
@@ -208,6 +263,7 @@ export function createTable(host, ctl) {
     stage.style.setProperty('--spd', motion.speed * (reduce ? 4 : 1));
     SFX.enabled = S.volume > 0;
     SFX.volume = S.volume / 100;
+    if (ctl.clockLimitSec === undefined && !ctl.isRemote) clock.setLimit(S.turnTimer);
     if (U.deckWait && (motion.instant || (U.deckPhase === 'draw' ? S.autoDraw : S.autoDrawEffect))) U.deckWait();
     if (motion.instant && U.deferred.length && !presenting) {
       U.deferred = []; U.unbroken.clear(); U.broken.clear(); U.shieldOrder = [[], []];
@@ -400,11 +456,12 @@ export function createTable(host, ctl) {
     stage.dataset.mode = 'busy';
     U.sel = null; U.paid = []; U.variants = []; U.picks = []; U.targets = null; U.untapped.clear();
     END_BTN.disabled = true;
-    if (endEdit || endEditRequested) { U.mode = 'busy'; setPrompt(null); return; }
+    if (endEdit || endEditRequested) { U.mode = 'busy'; setPrompt(null); clock.pause(); return; }
     if (!view || destroyed) return;
     const s = st();
     if (!s.attack) U.wantShield = null;
-    if (view.status !== 'active') { U.mode = 'over'; stage.dataset.mode = 'over'; setPrompt(null); return; }
+    if (view.status !== 'active') { U.mode = 'over'; stage.dataset.mode = 'over'; setPrompt(null); syncClockForView(); return; }
+    syncClockForView();
     if (!view.isHumanTurn) { U.mode = 'wait'; stage.dataset.mode = 'wait'; setPrompt(s.pending ? 'Opponent is choosing…' : 'Opponent is thinking…'); return; }
     if (s.pending) { U.mode = 'choose'; stage.dataset.mode = 'choose'; openChoice(); return; }
     if (s.phase === 'untap') { U.mode = 'untap'; stage.dataset.mode = 'untap'; stage.classList.add('untapping'); setPrompt('Untap your cards · click or swipe across them'); untapButtons(); autoUntap(); return; }
@@ -514,9 +571,10 @@ export function createTable(host, ctl) {
     if (freeVars.length) buttons.push(['Play free (G・ゼロ)', () => { cancelPay(); chooseVariant(freeVars, []); }]);
     if (paidVars.length && U.cost === 0) buttons.push(['Play', () => { const v = U.variants; cancelPay(); chooseVariant(v, []); }]);
     if (paidVars.length && U.cost > 0) {
-      setPrompt(`Tap ${U.cost} mana · include ${c.civs.map((x) => KANJI[x]).join(' + ')}${charge ? ' · or drag to mana' : ''}`);
+      setPrompt(`Tap ${U.cost} mana · include ${c.civs.map((x) => KANJI[x]).join(' + ')}${charge ? (S.tapToCharge ? ' · or tap mana / drag to charge' : ' · or drag to mana') : ''}`);
       U.chip = put(div('paychip'), 0, 0);
-    } else setPrompt(charge ? 'Drag to your mana to charge it' : 'Choose how to play it');
+    } else setPrompt(charge ? (S.tapToCharge ? 'Tap or drag to your mana to charge it' : 'Drag to your mana to charge it') : 'Choose how to play it');
+    if (charge && S.tapToCharge) $('#my-mana')?.parentElement?.classList.add('tgt');
     if (buttons.length) box(nameOf(c.id), buttons, true);
     if (U.chip) updatePay();
   }
@@ -891,7 +949,7 @@ export function createTable(host, ctl) {
       return;
     }
     const d = U.drag;
-    if (!d) return;
+    if (!d || e.pointerId !== d.id) return;
     const dx = (e.clientX - d.x) / motion.K, dy = (e.clientY - d.y) / motion.K;
     if (!d.ghost && Math.hypot(dx, dy) > 8) {
       closeGraveList();
@@ -908,7 +966,9 @@ export function createTable(host, ctl) {
   });
   const endPointer = (e) => {
     if (U.swipe) { U.swipe = null; try { stage.releasePointerCapture(e.pointerId); } catch { /* */ } }
-    const d = U.drag; U.drag = null;
+    const d = U.drag;
+    if (d && e.pointerId !== d.id) return;
+    U.drag = null;
     if (!d || !d.ghost) return;
     U.swallow = true;
     try { stage.releasePointerCapture(e.pointerId); } catch { /* */ }
@@ -919,7 +979,8 @@ export function createTable(host, ctl) {
       const r = rel(el);
       return at.cx >= r.x - pad && at.cx <= r.x + r.w + pad && at.cy >= r.y - pad && at.cy <= r.y + r.h + pad;
     };
-    const inMana = inside($('#my-mana').parentElement, 20, p);
+    const manaZone = $('#my-mana').parentElement;
+    const inMana = inside(manaZone, 24, p) || inside(manaZone, 24, point);
     let vars = variantsFor(d.el.dataset.iid);
     const shield = st().players[me].shields.find((iid) => elOf(iid) && inside(elOf(iid)));
     const creature = st().players[me].battle.find((iid) => elOf(iid) && inside(elOf(iid)));
@@ -969,6 +1030,13 @@ export function createTable(host, ctl) {
         if (variantsFor(iid).length) { selectSource(cardEl); return; }
         if (iid === U.sel) { cancelPay(); return; }
         selectAttacker(cardEl); return;
+      }
+      const myManaZone = $('#my-mana')?.parentElement;
+      if (S.tapToCharge && U.sel && myManaZone?.contains(e.target)) {
+        const charge = acts().find((a) => a.type === 'charge' && a.card === U.sel);
+        if (charge && (!cardEl || !U.variants.length)) {
+          cancelPay(true); send(charge); return;
+        }
       }
       if (!cardEl && (U.sel || U.paid.length || U.targets)) { cancelPay(); return; }
     }
@@ -1037,7 +1105,7 @@ export function createTable(host, ctl) {
   function logStep({ actor = 'you', action = null, res, error, entry = null, step = view?.step ?? 0 }) {
     if (destroyed) return entry;
     let saved, readError;
-    if (res?.ok === true) {
+    if (res?.ok === true && !ctl.isRemote) {
       try { saved = debugStore.getSelectedProfile()?.matches?.[res.id]; }
       catch (err) { readError = logError(err, 'read raw events'); }
     }
@@ -1075,7 +1143,9 @@ export function createTable(host, ctl) {
   // Header lines of the downloaded .txt: which match the steps belong to.
   function logMeta() {
     let saved = null;
-    try { saved = debugStore.getSelectedProfile()?.matches?.[view?.id] || null; } catch { /* the steps still download */ }
+    if (!ctl.isRemote) {
+      try { saved = debugStore.getSelectedProfile()?.matches?.[view?.id] || null; } catch { /* the steps still download */ }
+    }
     const ai = saved?.aiContext, personality = ai?.personality;
     return {
       saved: new Date().toISOString(), match: view?.id, turn: view?.state?.turn,
@@ -1255,7 +1325,7 @@ export function createTable(host, ctl) {
   function reveal(iid) { U.arrivals?.delete(iid); const e = elOf(iid); if (e) { e.style.visibility = ''; if (e._tok) e._tok.style.visibility = ''; } }
 
   async function presentOpening(next, batches) {
-    view = next; presenting = true; U.mode = 'busy'; stage.dataset.mode = 'busy';
+    view = next; presenting = true; clock.pause(); U.mode = 'busy'; stage.dataset.mode = 'busy';
     END_BTN.disabled = true;
     clearMarks(); closeGraveList();
     U.deferred = []; U.unbroken.clear(); U.broken.clear(); U.shieldOrder = [[], []];
@@ -1333,7 +1403,7 @@ export function createTable(host, ctl) {
     }
     const animate = events && events.length && prev && prev.id === next.id && !motion.instant;
     if (!animate) { view = next; motion.skipping = false; draw(); await settleEndEdit(); maybeResult(); return; }
-    presenting = true; stage.dataset.mode = 'busy';
+    presenting = true; clock.pause(); stage.dataset.mode = 'busy';
     clearMarks(); setPrompt(null);
     const before = snapshot(), oldState = prev.state;
     view = next;
@@ -1725,9 +1795,11 @@ export function createTable(host, ctl) {
     /** Show a view. `events` (from the action that produced it) play first. */
     present: (next, events = next.events) => present(next, events),
     logStep,
+    setOpponentStatus,
+    syncClock: (snap) => clock.sync(snap),
     get busy() { return presenting || !!endEdit; },
     get settings() { return S; },
-    destroy() { destroyed = true; endEditRequested = false; finishEndEdit(false); closeGraveList(); stopListen(); atm.destroy(); U.deferred = []; U.unbroken.clear(); U.broken.clear(); U.deckWait?.(); cancelAll(); removeEventListener('keydown', onKey, true); removeEventListener('keydown', onEndKey); removeEventListener('pointerdown', onMenuOutside, true); removeEventListener('click', onMenuOutside, true); stage.replaceChildren(); }
+    destroy() { destroyed = true; clock.stop(); endEditRequested = false; finishEndEdit(false); closeGraveList(); stopListen(); atm.destroy(); U.deferred = []; U.unbroken.clear(); U.broken.clear(); U.deckWait?.(); cancelAll(); removeEventListener('keydown', onKey, true); removeEventListener('keydown', onEndKey); removeEventListener('pointerdown', onMenuOutside, true); removeEventListener('click', onMenuOutside, true); stage.replaceChildren(); }
   };
 }
 

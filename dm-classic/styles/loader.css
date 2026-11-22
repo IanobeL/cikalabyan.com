@@ -1,0 +1,64 @@
+/* Shared loading overlay (DESIGN-GUIDELINE.md palette & fonts; approved 2026-11-23). */
+.stage-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 95;
+  display: grid;
+  place-items: center;
+  background: var(--g-ink, #2A2119);
+  color: var(--parch, #E6D9BC);
+  pointer-events: auto;
+  opacity: 1;
+  transition: opacity 140ms steps(2);
+}
+.stage-loader.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+.stage-loader[hidden] {
+  display: none;
+}
+.stage-loader-card {
+  width: 340px;
+  padding: 26px 24px 22px;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  background: #201812;
+  box-shadow: inset 0 0 0 2px var(--gold-lo, #8C6E35), 0 0 0 3px var(--g-ink, #2A2119), 0 0 0 5px var(--gold-lo, #8C6E35);
+  text-align: center;
+}
+.stage-loader-title {
+  font: 400 44px/0.95 var(--f-display, 'Jacquard 24', Georgia, serif);
+  color: var(--gold, #C9A45A);
+  letter-spacing: .02em;
+  text-shadow: 2px 2px 0 var(--g-ink, #2A2119);
+}
+.stage-loader-label {
+  font: 600 13px/1.3 var(--f-ui, 'Pixelify Sans', monospace);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--cream, #F3E9CF);
+}
+.stage-loader-bar {
+  width: 100%;
+  height: 14px;
+  padding: 2px;
+  background: var(--g-ink, #2A2119);
+  box-shadow: inset 0 0 0 1px var(--gold-lo, #8C6E35);
+}
+.stage-loader-fill {
+  height: 100%;
+  width: 12%;
+  background: linear-gradient(90deg, var(--gold-lo, #8C6E35), var(--gold, #C9A45A));
+  transition: width 160ms steps(4);
+}
+.stage-loader-detail {
+  min-height: 16px;
+  font: 400 11px/1.3 var(--f-ui, 'Pixelify Sans', monospace);
+  color: var(--parch-2, #D8C7A2);
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage-loader, .stage-loader-fill { transition: none; }
+}

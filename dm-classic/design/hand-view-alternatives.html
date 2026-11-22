@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DM Classic · Hand Bigger-View Alternatives (Draft)</title>
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../styles/fonts.css">
+  <style>
+    :root {
+      --paper: #EEE5D1; --ink: #2A2119; --muted: #6E604D; --line: #D2C3A5;
+      --parch: #E6D9BC; --parch-2: #D8C7A2; --g-ink: #2A2119; --ox: #6B2B2B; --ox-2: #4A1C1C;
+      --navy: #24324A; --forest: #2F4A3A; --cream: #F3E9CF; --gold: #C9A45A; --gold-lo: #8C6E35;
+      --c-light: #D6C68C; --c-water: #5D7E95; --c-darkness: #4B4050; --c-fire: #9C4C3A; --c-nature: #5E7A46;
+      --notch: polygon(.3em 0, calc(100% - .3em) 0, 100% .3em, 100% calc(100% - .3em), calc(100% - .3em) 100%, .3em 100%, 0 calc(100% - .3em), 0 .3em);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; background: #17120E; color: var(--parch); font-family: var(--f-ui); }
+    .wrap { max-width: 1260px; margin: 0 auto; padding: 20px 16px 40px; }
+    header { border-bottom: 1px solid #3A3027; padding-bottom: 14px; margin-bottom: 18px; }
+    .eyebrow { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin: 0 0 4px; }
+    h1 { font: 400 42px/1 var(--f-display); color: var(--gold); margin: 0; }
+    .sub { margin: 8px 0 0; font-size: 13px; color: var(--parch-2); max-width: 78ch; line-height: 1.5; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; }
+    @media (max-width: 1020px) { .grid { grid-template-columns: 1fr; } }
+    .opt { background: #201913; border: 1px solid #3A3027; padding: 14px; display: grid; gap: 12px; }
+    .opt h2 { margin: 0; font: 600 16px/1.2 var(--f-ui); color: var(--gold); }
+    .opt p { margin: 0; font-size: 12px; line-height: 1.45; color: var(--parch-2); }
+    .pros { margin: 0; padding-left: 16px; font-size: 12px; color: var(--parch); line-height: 1.45; }
+
+    /* Scaled 540x960 mini stage */
+    .stage-frame { position: relative; width: 100%; aspect-ratio: 9 / 16; overflow: hidden; background: #120D09; border: 1px solid var(--gold-lo); }
+    .stage { position: absolute; left: 0; top: 0; width: 540px; height: 960px; transform-origin: 0 0; overflow: hidden;
+      background: radial-gradient(120% 70% at 40% 50%, #2C4636, #22372B 60%, #182A20);
+      box-shadow: inset 0 0 0 3px var(--g-ink), inset 0 0 0 5px var(--gold-lo), inset 0 0 0 7px var(--g-ink);
+      user-select: none; }
+    .zone { position: absolute; left: 14px; width: 390px; background: rgba(8,16,11,.26); box-shadow: inset 0 0 0 1px rgba(168,137,79,.3); }
+    .zone::before, .col::before { content: attr(data-label); position: absolute; left: 7px; top: 5px; font-size: 9px; letter-spacing: .16em; text-transform: uppercase; color: rgba(201,164,90,.62); }
+    .col { position: absolute; left: 412px; width: 114px; background: rgba(8,16,11,.18); box-shadow: inset 0 0 0 1px rgba(168,137,79,.22); }
+    .col::before { left: 0; right: 0; text-align: center; top: 2px; }
+    .band { position: absolute; left: 14px; top: 460px; width: 390px; height: 40px; display: flex; align-items: center; justify-content: space-between; padding: 0 8px;
+      border-top: 1px solid rgba(201,164,90,.45); border-bottom: 1px solid rgba(201,164,90,.45); font-size: 11px; color: var(--gold); }
+    .band b { font: 400 24px/1 var(--f-display); }
+
+    /* Cards */
+    .card { position: relative; width: var(--w, 90px); height: calc(var(--w, 90px) * 1.4); font-size: calc(var(--w, 90px) / 10); cursor: pointer; flex: none; }
+    .face { position: absolute; inset: 0; clip-path: var(--notch); background: var(--civ); box-shadow: inset 0 0 0 .2em var(--g-ink); padding: .5em; }
+    .panel { height: 100%; background: var(--parch); box-shadow: inset 0 0 0 .12em var(--g-ink); display: grid; grid-template-rows: 1.9em minmax(0, 1fr) 1.7em; gap: .25em; padding: .3em; color: var(--g-ink); }
+    .plate { display: flex; align-items: center; gap: .3em; min-width: 0; }
+    .gem { width: 1.9em; height: 1.9em; display: grid; place-items: center; font: 400 .95em/1 var(--f-num); background: radial-gradient(circle at 35% 30%, #F2E1AA, #B89552 58%, #6E5427); clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); flex: none; }
+    .name { font: 1em/1.1 var(--f-jp); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .art { background: var(--g-ink); border: 1px solid var(--g-ink); display: grid; place-items: center; color: var(--gold); font: 400 1.4em/1 var(--f-display); }
+    .foot { display: flex; align-items: center; justify-content: space-between; font: 400 .8em/1 var(--f-num); }
+    .card.sel { filter: drop-shadow(0 0 6px var(--gold)); }
+    .hstack { position: absolute; inset: 18px 0 0; }
+    .hstack > .card { position: absolute; left: 12px; transition: translate 140ms ease; }
+    .hstack > .card.sel { translate: -34px 0; z-index: 20 !important; }
+
+    /* Shared toggle button look */
+    .tbtn { font: 600 11px/1 var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--g-ink); border: 0; padding: 7px 10px; cursor: pointer;
+      background: linear-gradient(#DCC186, #A8894F); box-shadow: inset 0 -2px 0 #6E5427, inset 0 0 0 2px var(--g-ink); }
+    .tbtn.dark { color: var(--gold); background: var(--g-ink); box-shadow: 0 0 0 1px var(--gold-lo); }
+
+    /* Alt A: Bottom Fan Drawer */
+    .a-toggle { position: absolute; left: 416px; top: 432px; width: 106px; z-index: 30; }
+    .a-drawer { position: absolute; left: 12px; right: 12px; bottom: 16px; z-index: 40; padding: 12px 12px 14px;
+      background: rgba(24, 18, 13, .95); box-shadow: 0 0 0 2px var(--gold-lo), 0 0 0 4px var(--g-ink);
+      display: grid; gap: 10px; transition: translate 160ms steps(4), opacity 140ms steps(3); }
+    .a-drawer.closed { translate: 0 240px; opacity: 0; pointer-events: none; }
+    .a-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--gold); }
+    .a-row { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 6px; justify-content: flex-start; }
+
+    /* Alt B: Slide-Out Left Shelf (2-column tray, Mana still exposed on left!) */
+    .b-handle { position: absolute; left: 386px; top: 534px; width: 26px; height: 74px; z-index: 35; writing-mode: vertical-rl;
+      display: grid; place-items: center; padding: 0; font-size: 10px; }
+    .b-shelf { position: absolute; right: 10px; top: 430px; bottom: 148px; width: 274px; z-index: 38;
+      background: rgba(24, 18, 13, .94); box-shadow: 0 0 0 2px var(--gold-lo), 0 0 0 4px var(--g-ink);
+      padding: 10px; display: grid; grid-template-rows: auto 1fr; gap: 8px; transition: translate 160ms steps(4); }
+    .b-shelf.closed { translate: 290px 0; pointer-events: none; }
+    .b-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; overflow-y: auto; align-content: start; justify-items: center; }
+
+    /* Alt C: Inline Loupe Card + Stepper (Mana zone stays 100% open below) */
+    .c-toggle { position: absolute; left: 416px; top: 432px; width: 106px; z-index: 30; }
+    .c-loupe { position: absolute; left: 22px; top: 516px; width: 374px; z-index: 38; padding: 12px;
+      background: rgba(24, 18, 13, .95); box-shadow: 0 0 0 2px var(--gold-lo), 0 0 0 4px var(--g-ink);
+      display: grid; grid-template-columns: 140px 1fr; gap: 12px; align-items: center; }
+    .c-loupe[hidden] { display: none; }
+    .c-meta { display: grid; gap: 8px; }
+    .c-meta h3 { margin: 0; font: 400 18px/1.2 var(--f-jp); color: var(--cream); }
+    .c-meta small { font-size: 11px; color: var(--parch-2); }
+    .c-acts { display: flex; flex-wrap: wrap; gap: 6px; }
+    .c-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; font-size: 11px; color: var(--gold); }
+    .status-bar { font-size: 11px; color: var(--gold); min-height: 16px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">DM Classic · Design Draft · 2026-11-23</p>
+      <h1>Hand Bigger-View · 3 Toggle Alternatives</h1>
+      <p class="sub">Interactive comparison on the locked 540 × 960 portrait stage. Click or tap the toggle buttons and cards inside each mockup to test how each feels on tablet while keeping Mana and Battle accessible.</p>
+    </header>
+
+    <div class="grid">
+      <!-- ALT A -->
+      <section class="opt">
+        <h2>A · Bottom Fan Drawer</h2>
+        <p>Tap <b>Hand ▲</b> above the hand rail to open a wide bottom tray with large <b>116 px</b> cards across the lower table. Tap a card to select it, or tap <b>Close</b> to drop back to the table.</p>
+        <div class="stage-frame" data-stage="A"></div>
+        <div class="status-bar" id="status-A">Tap "Hand ▲" to toggle the bottom fan.</div>
+        <ul class="pros">
+          <li>Shows 4–5 large cards side by side for easy scanning.</li>
+          <li>Zero clutter when collapsed; one thumb tap to open/close.</li>
+          <li>Covers Mana while open (auto-collapses after picking a card to charge/play).</li>
+        </ul>
+      </section>
+
+      <!-- ALT B -->
+      <section class="opt">
+        <h2>B · Slide-Out Left Shelf (Recommended)</h2>
+        <p>Tap the brass <b>◀ Hand</b> grip on the hand column's edge (or swipe left) to widen the hand into a 2-column <b>116 px</b> tray while leaving the Mana zone open below and the left battle field visible.</p>
+        <div class="stage-frame" data-stage="B"></div>
+        <div class="status-bar" id="status-B">Tap the "◀" brass handle on the hand edge.</div>
+        <ul class="pros">
+          <li>Mana zone stays <b>100% uncovered</b> — tap card → tap Mana works without closing!</li>
+          <li>Shows up to 6 large cards in a 2-column grid with full Japanese names.</li>
+          <li>Natural touch gesture: swipe left from the hand rail to open, swipe right to tuck away.</li>
+        </ul>
+      </section>
+
+      <!-- ALT C -->
+      <section class="opt">
+        <h2>C · Focus Loupe + Prev/Next</h2>
+        <p>Tap <b>Zoom</b> (or tap any hand card) to float one huge <b>140 px</b> focused card in the battle strip with <b>◀ / ▶</b> steppers and direct <b>Charge</b> / <b>Play</b> / <b>Scan</b> buttons, leaving Mana and the Hand rail open.</p>
+        <div class="stage-frame" data-stage="C"></div>
+        <div class="status-bar" id="status-C">Tap "Zoom" or any card in hand to focus it.</div>
+        <ul class="pros">
+          <li>Biggest single-card readability (140 px + action buttons).</li>
+          <li>Never blocks the Mana zone or the Hand rail.</li>
+          <li>Only shows one enlarged card at a time (use ◀ ▶ or tap another hand card to switch).</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const SAMPLE = [
+      { id: 'dm01_008', name: 'ボルシャック・ドラゴン', cost: 6, power: '6000+', civ: 'fire', kind: '火 · 6000+ · Wブレイカー' },
+      { id: 'dm01_098', name: '青銅の鎧', cost: 3, power: '1000', civ: 'nature', kind: '自 · 1000 · マナ加速' },
+      { id: 'dm01_039', name: 'クリムゾン・ハンマー', cost: 2, power: '呪文', civ: 'fire', kind: '火 · 呪文 · 2000以下破壊' },
+      { id: 'dm01_100', name: '凶戦士ブレイズ・クロー', cost: 1, power: '1000', civ: 'fire', kind: '火 · 1000 · 毎ターン攻撃' },
+      { id: 'dm01_108', name: 'ナチュラル・トラップ', cost: 6, power: '呪文', civ: 'nature', kind: '自 · 呪文 · S・トリガー' }
+    ];
+
+    function cardHtml(c, w, idx, sel) {
+      return `<div class="card${sel ? ' sel' : ''}" data-idx="${idx}" style="--w:${w}px;--civ:var(--c-${c.civ})">
+        <div class="face"><div class="panel">
+          <div class="plate"><b class="gem">${c.cost}</b><span class="name">${c.name}</span></div>
+          <div class="art">${c.civ.slice(0, 1).toUpperCase()}</div>
+          <div class="foot"><span>${c.civ.toUpperCase()}</span><span>${c.power}</span></div>
+        </div></div>
+      </div>`;
+    }
+
+    function baseTableHtml() {
+      return `
+        <div class="zone" style="top:18px;height:124px" data-label="Opp Mana"></div>
+        <div class="zone" style="top:148px;height:124px" data-label="Opp Shields"></div>
+        <div class="zone" style="top:278px;height:132px" data-label="Opp Battle"></div>
+        <div class="band"><b>Turn 3</b><span>00:54</span><span>Charge · Main</span></div>
+        <div class="zone" style="top:550px;height:132px" data-label="Your Battle"></div>
+        <div class="zone" style="top:688px;height:124px" data-label="Your Shields"></div>
+        <div class="zone" style="top:818px;height:124px" data-label="Your Mana (Tap to charge)"></div>
+        <div class="col" style="top:18px;height:124px" data-label="Grave"></div>
+        <div class="col" style="top:148px;height:124px" data-label="Deck"></div>
+        <div class="col" style="top:278px;height:150px" data-label="Opp Hand"></div>
+        <div class="col" style="top:460px;height:222px" data-label="Hand"><div class="hstack"></div></div>
+        <div class="col" style="top:688px;height:124px" data-label="Deck"></div>
+        <div class="col" style="top:818px;height:124px" data-label="Grave"></div>
+      `;
+    }
+
+    function renderSideHand(stage, selIdx) {
+      const h = stage.querySelector('.hstack');
+      h.innerHTML = SAMPLE.map((c, i) => cardHtml(c, 90, i, i === selIdx)).join('');
+      [...h.children].forEach((el, i) => { el.style.top = (i * 22) + 'px'; el.style.zIndex = i + 1; });
+    }
+
+    function mount(mode) {
+      const frame = document.querySelector(`[data-stage="${mode}"]`);
+      const stage = document.createElement('div');
+      stage.className = 'stage';
+      stage.innerHTML = baseTableHtml();
+      frame.appendChild(stage);
+      const status = document.getElementById('status-' + mode);
+      let open = false, sel = 0;
+
+      if (mode === 'A') {
+        const btn = document.createElement('button');
+        btn.className = 'tbtn a-toggle';
+        const drawer = document.createElement('div');
+        drawer.className = 'a-drawer closed';
+        stage.append(btn, drawer);
+        const draw = () => {
+          btn.textContent = open ? 'Hand ▼' : 'Hand ▲';
+          drawer.classList.toggle('closed', !open);
+          drawer.innerHTML = `<div class="a-head"><span>Your Hand (${SAMPLE.length}) · Large View</span><button class="tbtn dark" data-close>Close</button></div>`
+            + `<div class="a-row">${SAMPLE.map((c, i) => cardHtml(c, 116, i, i === sel)).join('')}</div>`;
+          renderSideHand(stage, sel);
+        };
+        btn.onclick = () => { open = !open; status.textContent = open ? 'Drawer open: tap any big card to select & collapse.' : 'Drawer collapsed.'; draw(); };
+        drawer.onclick = (e) => {
+          if (e.target.closest('[data-close]')) { open = false; draw(); return; }
+          const c = e.target.closest('.card');
+          if (c) { sel = Number(c.dataset.idx); open = false; status.textContent = `Selected ${SAMPLE[sel].name} — Mana zone is now ready.`; draw(); }
+        };
+        draw();
+      }
+
+      if (mode === 'B') {
+        const handle = document.createElement('button');
+        handle.className = 'tbtn b-handle';
+        const shelf = document.createElement('div');
+        shelf.className = 'b-shelf closed';
+        stage.append(handle, shelf);
+        const draw = () => {
+          handle.textContent = open ? '▶' : '◀';
+          handle.style.left = open ? '230px' : '386px';
+          shelf.classList.toggle('closed', !open);
+          shelf.innerHTML = `<div class="a-head"><span>Hand (${SAMPLE.length})</span><button class="tbtn dark" data-close>Tuck ▶</button></div>`
+            + `<div class="b-grid">${SAMPLE.map((c, i) => cardHtml(c, 116, i, i === sel)).join('')}</div>`;
+          renderSideHand(stage, sel);
+        };
+        handle.onclick = () => { open = !open; status.textContent = open ? 'Shelf open — notice Your Mana below stays 100% open!' : 'Shelf tucked.'; draw(); };
+        shelf.onclick = (e) => {
+          if (e.target.closest('[data-close]')) { open = false; draw(); return; }
+          const c = e.target.closest('.card');
+          if (c) { sel = Number(c.dataset.idx); status.textContent = `Selected ${SAMPLE[sel].name} — tap Your Mana below to charge directly!`; draw(); }
+        };
+        draw();
+      }
+
+      if (mode === 'C') {
+        const btn = document.createElement('button');
+        btn.className = 'tbtn c-toggle';
+        const loupe = document.createElement('div');
+        loupe.className = 'c-loupe';
+        stage.append(btn, loupe);
+        const draw = () => {
+          btn.textContent = open ? 'Zoom Off' : 'Zoom +';
+          loupe.hidden = !open;
+          const c = SAMPLE[sel];
+          loupe.innerHTML = `${cardHtml(c, 140, sel, false)}<div class="c-meta"><h3>${c.name}</h3><small>${c.kind}</small>`
+            + `<div class="c-acts"><button class="tbtn" data-act="charge">Charge</button><button class="tbtn dark" data-act="play">Play</button><button class="tbtn dark" data-act="close">Close</button></div>`
+            + `<div class="c-nav"><button class="tbtn dark" data-step="-1">◀</button><span>${sel + 1} / ${SAMPLE.length}</span><button class="tbtn dark" data-step="1">▶</button></div></div>`;
+          renderSideHand(stage, sel);
+        };
+        btn.onclick = () => { open = !open; status.textContent = open ? `Focused ${SAMPLE[sel].name} (140 px).` : 'Zoom closed.'; draw(); };
+        stage.querySelector('.hstack').onclick = (e) => {
+          const c = e.target.closest('.card');
+          if (c) { sel = Number(c.dataset.idx); open = true; status.textContent = `Focused ${SAMPLE[sel].name}.`; draw(); }
+        };
+        loupe.onclick = (e) => {
+          const stp = e.target.closest('[data-step]');
+          if (stp) { sel = (sel + Number(stp.dataset.step) + SAMPLE.length) % SAMPLE.length; status.textContent = `Focused ${SAMPLE[sel].name}.`; draw(); return; }
+          const act = e.target.closest('[data-act]')?.dataset.act;
+          if (act === 'close') { open = false; draw(); }
+          else if (act) { status.textContent = `${act.toUpperCase()}: ${SAMPLE[sel].name}`; open = false; draw(); }
+        };
+        draw();
+      }
+
+      const fit = () => { stage.style.transform = `scale(${frame.clientWidth / 540})`; };
+      new ResizeObserver(fit).observe(frame);
+      fit();
+    }
+
+    ['A', 'B', 'C'].forEach(mount);
+  </script>
+</body>
+</html>

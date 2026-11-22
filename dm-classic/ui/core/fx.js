@@ -121,15 +121,15 @@ export function bigCard(key, cx, cy, w, back, layer = motion.fx) {
   el.style.zIndex = 6;
   return el;
 }
-export async function flipTo(el, key) {
+export async function flipTo(el, key, halfMs = 70) {
   el.style.transformOrigin = '50% 50%';
-  await A(el, [{ scale: '1 1' }, { scale: '0 1' }], 70, { easing: 'linear' });
+  await A(el, [{ scale: '1 1' }, { scale: '0 1' }], halfMs, { easing: 'linear' });
   const w = parseFloat(el.style.getPropertyValue('--w'));
   el.replaceChildren(...makeCard(key, { w }).childNodes);
   el.dataset.key = key;
   el.classList.toggle('sm', w < 90);
   sfx('tick');
-  await A(el, [{ scale: '0 1' }, { scale: '1 1' }], 70, { easing: 'linear' });
+  await A(el, [{ scale: '0 1' }, { scale: '1 1' }], halfMs, { easing: 'linear' });
 }
 export const GLOVE = '<svg width="24" height="28" viewBox="0 0 12 14" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h2v6h1V4h2v2h1V5h2v6l-1 3H4L1 9V6h2z" fill="#E6D9BC" stroke="#2A2119" stroke-width=".9"/><path d="M4 12h6v1H4z" fill="#C9A45A"/></svg>';
 export async function ghostPath(cards, act, pace = 1) {

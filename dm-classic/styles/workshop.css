@@ -54,6 +54,7 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(38px, 6vw
 .notes td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* ---------- the stage ---------- */
+.stage, .stage * { -webkit-tap-highlight-color: transparent; }
 .stage { position: absolute; left: 0; top: 0; width: 540px; height: 960px; transform-origin: 0 0; overflow: hidden; user-select: none; -webkit-user-select: none;
   --zone-bg: rgba(8, 16, 11, .26); --zone-line: rgba(168, 137, 79, .3); --label: rgba(201, 164, 90, .62);
   background: radial-gradient(120% 70% at 40% 45%, #2C4636, #22372B 60%, #182A20); color: var(--parch); font-family: var(--f-ui);

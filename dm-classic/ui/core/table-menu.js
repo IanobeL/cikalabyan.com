@@ -54,7 +54,9 @@ export const GROUPS = [
     { kind: 'seg', label: 'Auto draw each turn', key: 'autoDraw', options: ON_OFF },
     { kind: 'seg', label: 'Auto draw from effects', key: 'autoDrawEffect', options: ON_OFF },
     { kind: 'seg', label: 'Swipe to tap', key: 'swipe', options: ON_OFF },
-    { kind: 'seg', label: 'Mana payment', key: 'pay', options: [['manual', 'Tap yourself'], ['auto', 'Auto-pay']] }] },
+    { kind: 'seg', label: 'Tap mana to charge', key: 'tapToCharge', options: ON_OFF },
+    { kind: 'seg', label: 'Mana payment', key: 'pay', options: [['manual', 'Tap yourself'], ['auto', 'Auto-pay']] },
+    { kind: 'seg', label: 'Turn timer', key: 'turnTimer', options: [[0, 'Off'], [60, '60s'], [90, '90s'], [120, '120s']] }] },
   { id: 'end', title: 'End turn button', rows: [{ kind: 'place', label: 'Placement' }, { kind: 'key', label: 'Key' }] },
   { id: 'game', title: 'Game', rows: [{ kind: 'game' }] }
 ];

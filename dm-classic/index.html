@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="./styles/pack-opening.css">
   <link rel="stylesheet" href="./styles/effect-icons.css">
   <link rel="stylesheet" href="./styles/numbers.css">
+  <link rel="stylesheet" href="./styles/loader.css">
 </head>
 <body>
   <div id="app"><div class="stage-box">
@@ -36,8 +37,10 @@
           <div class="ov pack-surface" id="ov"></div>
           <div class="grain"></div>
           <div class="frame-edge"></div>
+          <div class="stage-loader" id="stage-loader" role="status" aria-live="polite"><div class="stage-loader-card"><div class="stage-loader-title">DM Classic</div><div class="stage-loader-label">Entering Town…</div><div class="stage-loader-bar"><div class="stage-loader-fill"></div></div><div class="stage-loader-detail">Loading game data…</div></div></div>
         </div>
   </div></div>
+  <script src="./ui/core/stage-fit.js"></script>
   <script type="module" src="./ui/pages/town.js"></script>
 </body>
 </html>

@@ -18,7 +18,8 @@ button { font-family: inherit; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
 /* ---------- the duel table ---------- */
-.stage { --W: 540px; position: absolute; left: 0; top: 0; width: var(--W); height: 960px; transform-origin: 0 0; overflow: hidden; cursor: default;
+.stage, .stage * { -webkit-tap-highlight-color: transparent; }
+.stage { --W: 540px; position: absolute; left: 0; top: 0; width: var(--W); height: 960px; transform-origin: 0 0; overflow: hidden; cursor: default; touch-action: none;
   --zone-bg: rgba(8, 16, 11, .26); --zone-line: rgba(168, 137, 79, .3); --label: rgba(201, 164, 90, .62);
   background: var(--arena); color: var(--parch); font-family: var(--f-ui); user-select: none; -webkit-user-select: none;
   box-shadow: inset 0 0 0 3px var(--g-ink), inset 0 0 0 5px var(--gold-lo), inset 0 0 0 7px var(--g-ink); }
@@ -79,7 +80,7 @@ button { font-family: inherit; }
 .bprompt { font: 12px var(--f-jp); color: var(--cream); background: var(--ox); padding: 4px 9px; box-shadow: 0 0 0 1px var(--g-ink), inset 0 0 0 1px var(--gold-lo); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .band > .bprompt { position: relative; z-index: 4; pointer-events: none; }
 .col { position: absolute; left: calc(var(--W) - 128px); width: 114px; display: grid; place-items: center; }
-.col.handcol { display: block; isolation: isolate; }
+.col.handcol { display: block; isolation: isolate; touch-action: none; }
 .zone .oppid { position: absolute; right: 6px; top: 3px; display: flex; align-items: center; gap: 5px; font-size: 10px; }
 .zone .oppid svg { width: 12px; height: 13px; }
 .col > .endturn { position: absolute; left: 50%; top: 50%; translate: -50% calc(-50% + 3px); z-index: 6; width: 62px; padding: 9px 4px; font-size: 12px; }
@@ -106,9 +107,9 @@ button { font-family: inherit; }
   transition: top calc(200ms / var(--spd, 1)) var(--ease), translate calc(140ms / var(--spd, 1)) var(--ease); }
 .hstack > .card.hov, .hstack > .card.raised { translate: -48px 0; z-index: 50 !important; }
 /* Fixed hit strips: the lifted card never moves the hitbox; below .ov (50) so overlays stay on top. */
-.hhit { position: absolute; inset: 0; z-index: 49; }
+.hhit { position: absolute; inset: 0; z-index: 49; touch-action: none; }
 .hstack > .card { pointer-events: none; }
-.hhit > i { position: absolute; left: 12px; width: 90px; cursor: pointer; }
+.hhit > i { position: absolute; left: 12px; width: 90px; cursor: pointer; touch-action: none; }
 .noanim, .noanim * { transition: none !important; }
 .paychip { translate: -50% -100%; font: 600 13px/1 var(--f-ui); padding: 5px 8px; background: var(--g-ink); color: var(--gold); box-shadow: 0 0 0 1px var(--gold-lo); white-space: nowrap; font-variant-numeric: tabular-nums; z-index: 55; }
 .paychip .ok { color: #9DBB7C; } .paychip .no { color: #D08A72; }
@@ -250,10 +251,10 @@ button { font-family: inherit; }
 .prompt-box > div:not(.acts):not(.pb-t) { font: 11px var(--f-ui); letter-spacing: .08em; color: var(--gold); }
 .prompt-box .pb-filter { display: flex; align-items: center; gap: 6px; max-width: 100%; font: 11px var(--f-ui); letter-spacing: .08em; color: var(--gold); cursor: pointer; }
 .prompt-box .pb-filter input { accent-color: var(--gold); margin: 0; }
-.ctray { pointer-events: auto; width: 390px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-content: flex-start; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--gold-lo) transparent; padding: 10px; background: rgba(22,16,11,.94); box-shadow: 0 0 0 2px var(--gold-lo); z-index: 55; }
+.ctray { pointer-events: auto; width: 390px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-content: flex-start; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: thin; scrollbar-color: var(--gold-lo) transparent; padding: 10px; background: rgba(22,16,11,.94); box-shadow: 0 0 0 2px var(--gold-lo); z-index: 55; }
 .ctray > .card { cursor: pointer; }
 /* Package L: approved trigger A and sickness C, design/trigger-sickness.html (2026-10-25). */
-.trigger-lift { display: flex; flex-direction: row-reverse; flex-wrap: wrap; gap: 12px; padding: 6px; overflow: auto; pointer-events: auto; z-index: 55; }
+.trigger-lift { display: flex; flex-direction: row-reverse; flex-wrap: wrap; gap: 12px; padding: 6px; overflow: auto; touch-action: pan-y; pointer-events: auto; z-index: 55; }
 .trigger-lift > .card { cursor: pointer; }
 .trigger-source { visibility: hidden !important; }
 .trigger-lift > .trigger::before { content: ''; position: absolute; inset: -4px; border: 2px solid var(--gold); pointer-events: none;
@@ -274,6 +275,14 @@ button { font-family: inherit; }
 }
 .card[data-ord]:not([data-ord=""])::after { content: attr(data-ord); position: absolute; right: -4px; top: -4px; z-index: 4; font: 600 11px/1 var(--f-ui); padding: 3px 5px; background: var(--g-ink); color: var(--gold); box-shadow: 0 0 0 1px var(--gold-lo); }
 #oppid.tgt, .zone.tgt { cursor: pointer; }
+.zone.tgt { box-shadow: inset 0 0 0 2px var(--gold), inset 0 2px 0 rgba(0,0,0,.22); }
+.turn-clock { display: inline-flex; align-items: center; justify-content: center; height: 22px; padding: 0 6px; font: 400 8px/1 var(--f-num); font-size-adjust: none; color: var(--gold); background: var(--g-ink); box-shadow: 0 0 0 1px var(--gold-lo); font-variant-numeric: tabular-nums; white-space: nowrap; flex: none; }
+.turn-clock[hidden] { display: none; }
+.turn-clock.warn { background: var(--gold); color: var(--g-ink); box-shadow: 0 0 0 1px var(--g-ink); }
+.turn-clock.crit { background: var(--ox); color: var(--cream); box-shadow: 0 0 0 1px var(--gold); animation: kblink .7s steps(2) infinite; }
+.cues-static .turn-clock.crit { animation: none; }
+.opp-status { font: 600 9px/1 var(--f-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--parch-2); background: rgba(42,33,25,.8); padding: 2px 5px; box-shadow: 0 0 0 1px var(--gold-lo); }
+.opp-status[hidden] { display: none; }
 .origin.result { width: 220px; pointer-events: auto; z-index: 57; }
 .origin .acts { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
 .origin .acts span.sec { background: none; color: var(--g-ink); box-shadow: inset 0 0 0 1px var(--gold-lo); }
@@ -299,7 +308,7 @@ button { font-family: inherit; }
 .log-corner.on .dot, .log-corner .dot[hidden] { display: none; }
 .lg-head .dl { display: inline-grid; place-items: center; width: 28px; padding: 0; }
 
-.mp { pointer-events: auto; position: absolute; z-index: 58; width: 460px; max-height: 840px; overflow: auto; background: var(--g-ink); color: var(--parch); font-family: var(--f-ui); padding: 12px 16px 16px;
+.mp { pointer-events: auto; position: absolute; z-index: 58; width: 460px; max-height: 840px; overflow: auto; touch-action: pan-y; background: var(--g-ink); color: var(--parch); font-family: var(--f-ui); padding: 12px 16px 16px;
   box-shadow: 0 0 0 2px var(--gold-lo), 0 0 0 4px var(--g-ink); display: flex; flex-direction: column; user-select: none; }
 .mp-top { display: flex; align-items: center; justify-content: space-between; height: 36px; flex: none; }
 .mp h2 { margin: 0; font: 400 30px/1 var(--f-display); color: var(--gold); }
@@ -344,7 +353,7 @@ button { font-family: inherit; }
 .lg-head h2 { margin: 0; font: 400 26px/1 var(--f-display); color: var(--gold); }
 .lg-head small { font: 11px var(--f-ui); color: var(--parch-2); }
 .lg-head .mp-x { margin-left: auto; }
-.lg-list { overflow: auto; flex: 1; scrollbar-width: thin; scrollbar-color: var(--gold-lo) var(--g-ink); }
+.lg-list { overflow: auto; flex: 1; touch-action: pan-y; scrollbar-width: thin; scrollbar-color: var(--gold-lo) var(--g-ink); }
 .lg-row { padding: 10px 12px; border-bottom: 1px dotted color-mix(in srgb, var(--gold-lo) 55%, transparent); font: 12px/1.6 var(--f-jp); user-select: text; -webkit-user-select: text; }
 .lg-row code { font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
 .lg-row.new { background: color-mix(in srgb, var(--gold) 16%, transparent); box-shadow: inset 3px 0 var(--gold); }

@@ -32,6 +32,7 @@
     back: () => () => stage.querySelector('[data-act="back"]').click()
   });
   const { boot, viewerSettings } = await import('../core/boot.js');
+  const { hideLoader } = await import('../core/loader.js');
   const G = await boot();
   const { deckCover } = await import('../../services/deck-library.js');
   const { art: coverArt, scanOf } = await import('../core/cards.js');
@@ -799,4 +800,5 @@
   bSetup();
   fit();
   showView('b');
+  hideLoader(stage);
 })();
