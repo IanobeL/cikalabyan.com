@@ -1,0 +1,141 @@
+/* Duel Hall and Colosseum. Ported from the approved design/modes.html (design/APPROVALS.md 2026-10-21). */
+
+/* Match modes draft: the Duel Hall counter (Casual, Custom) and the Colosseum bracket (Tournament).
+   Built from approved pieces: origin card, heraldic banners and VS (motion 14), laurel (motion 16), brass buttons. */
+:root { --wood: #6A4A2C; --wood-lo: #3E2A1A; --stone: #857B6C; --stone-lo: #62594D; --grout: #3F3830; /* new, pending (town tokens) */ }
+.stage.hall { background: var(--grout); }
+#scene { position: absolute; left: 0; top: 0; width: 540px; height: 300px; image-rendering: pixelated; }
+.title { position: absolute; left: 14px; top: 10px; z-index: 5; font: 400 36px/1 var(--f-display); color: var(--gold); text-shadow: 2px 2px 0 var(--g-ink); }
+.title small { display: block; font: 12px var(--f-jp); color: var(--parch); text-shadow: none; letter-spacing: .1em; }
+.purse { position: absolute; right: 12px; top: 10px; z-index: 5; font: 600 15px/1 var(--f-ui); color: var(--gold); background: var(--g-ink); padding: 6px 9px; box-shadow: 0 0 0 1px var(--gold-lo), 0 0 0 3px var(--g-ink); font-variant-numeric: tabular-nums; }
+.say { position: absolute; left: 14px; right: 14px; top: 222px; z-index: 5; padding: 9px 12px; font: 13px/1.5 var(--f-jp); color: var(--g-ink); background: var(--parch); box-shadow: 0 0 0 2px var(--g-ink), 0 0 0 4px var(--gold-lo); }
+.say b { font: 10px var(--f-ui); letter-spacing: .14em; text-transform: uppercase; color: var(--ox); display: block; }
+.mpanel { position: absolute; left: 10px; right: 10px; top: 306px; bottom: 34px; overflow-y: auto; display: grid; gap: 10px; align-content: start; padding: 4px 2px 8px; scrollbar-width: thin; scrollbar-color: var(--gold-lo) transparent; }
+.mode { display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px; background: var(--parch); color: var(--g-ink);
+  box-shadow: 0 0 0 2px var(--g-ink), 0 0 0 4px var(--gold-lo); border: 0; font: inherit; text-align: left; cursor: pointer; }
+.mode:hover { box-shadow: 0 0 0 2px var(--g-ink), 0 0 0 4px var(--gold); }
+.mode .kj { width: 74px; height: 74px; display: grid; place-items: center; font: 30px var(--f-jp); color: var(--cream); background: var(--ox); box-shadow: inset 0 0 0 2px var(--g-ink), inset 0 0 0 4px var(--gold-lo); }
+.mode.navy .kj { background: var(--navy); } .mode.forest .kj { background: var(--forest); }
+.mode h3 { margin: 0; font: 400 26px/1 var(--f-display); color: var(--ox); }
+.mode p { margin: 4px 0 0; font: 12px/1.4 var(--f-ui); color: #5A4C3A; }
+.mode .rw { text-align: right; font: 600 12px var(--f-ui); color: var(--gold-lo); white-space: nowrap; }
+.sec { font: 10px var(--f-ui); letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-top: 4px; }
+.chips { display: flex; flex-wrap: wrap; box-shadow: inset 0 0 0 1px var(--gold-lo); width: max-content; max-width: 100%; }
+.chips button { font: 600 12px var(--f-ui); color: var(--parch); background: transparent; border: 0; padding: 7px 9px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.chips button[aria-pressed="true"] { background: var(--gold); color: var(--g-ink); }
+.chips button[disabled] { opacity: .35; cursor: default; }
+.who { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.who button { position: relative; display: grid; justify-items: center; gap: 2px; padding: 4px 2px 5px; background: rgba(42,33,25,.55); border: 0; cursor: pointer; color: var(--parch); box-shadow: inset 0 0 0 1px rgba(168,137,79,.35); }
+.who button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--gold); background: rgba(107,43,43,.6); }
+.who button[disabled] { opacity: .35; cursor: default; }
+.who canvas { width: 60px; height: 84px; image-rendering: pixelated; }
+.who span { font: 10px/1.1 var(--f-jp); white-space: nowrap; }
+.who small { font: 600 9px var(--f-ui); color: var(--gold); letter-spacing: .08em; }
+.decks { display: grid; gap: 6px; }
+.deck { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 12px; background: var(--parch-2); color: var(--g-ink); border: 0; font: 14px var(--f-jp); cursor: pointer; text-align: left; box-shadow: inset 0 0 0 1px rgba(42,33,25,.3); }
+.deck[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--ox); background: var(--parch); }
+.deck small { font: 10px var(--f-ui); color: #6E604D; display: block; }
+.deck .ok { font: 600 11px var(--f-ui); color: var(--forest); } .deck .no { font: 600 11px var(--f-ui); color: var(--ox); }
+.ctok { display: inline-grid; place-items: center; width: 16px; height: 16px; font: 11px/1 var(--f-jp); color: var(--cream); font-style: normal; margin-right: 2px; box-shadow: 0 0 0 1px var(--g-ink); }
+.go { display: flex; gap: 10px; justify-content: center; margin-top: 4px; }
+.go .endturn { width: auto; min-width: 120px; padding: 11px 16px; }
+.go .ghost { background: transparent; color: var(--parch); box-shadow: inset 0 0 0 2px var(--gold-lo); }
+/* casual roll: the origin card with the walking opponent */
+.roll { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; padding: 12px 14px; background: var(--parch); color: var(--g-ink); box-shadow: 0 0 0 2px var(--g-ink), 0 0 0 4px var(--gold-lo); }
+.roll canvas { width: 120px; height: 168px; image-rendering: pixelated; background: var(--g-ink); box-shadow: inset 0 0 0 2px var(--gold-lo); }
+.roll.challenger { grid-template-columns: 60px minmax(0, 1fr); align-items: center; }
+.roll.challenger canvas { width: 60px; height: 84px; }
+.roll .ok { font: 10px var(--f-ui); letter-spacing: .16em; text-transform: uppercase; color: var(--ox); }
+.roll .on { font: 20px/1.2 var(--f-jp); margin: 2px 0 6px; }
+.roll dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 0; font-size: 12px; }
+.roll dt { color: #6E604D; letter-spacing: .08em; text-transform: uppercase; font-size: 10px; align-self: center; }
+.roll dd { margin: 0; font-family: var(--f-jp); }
+.roll q { display: block; margin-top: 8px; font: 13px var(--f-jp); color: var(--ox); }
+/* the Colosseum bracket */
+.bracket { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 14px; padding: 12px 10px; background: var(--parch); color: var(--g-ink); box-shadow: 0 0 0 2px var(--g-ink), 0 0 0 4px var(--gold-lo); }
+.rcol { display: grid; align-content: space-around; gap: 8px; min-height: 360px; }
+.rcol h4 { margin: 0 0 4px; font: 600 10px var(--f-ui); letter-spacing: .14em; text-transform: uppercase; color: var(--ox); text-align: center; align-self: start; }
+.rcol h4 small { display: block; font: 9px var(--f-ui); color: #6E604D; letter-spacing: .06em; text-transform: none; }
+.m { display: grid; gap: 2px; padding: 3px; background: var(--parch-2); box-shadow: inset 0 0 0 1px rgba(42,33,25,.3); }
+.m.me { box-shadow: inset 0 0 0 2px var(--ox); }
+.pl { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 4px; align-items: center; font: 11px/1.1 var(--f-jp); padding: 2px 3px; }
+.pl canvas { width: 20px; height: 28px; image-rendering: pixelated; }
+.pl span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.pl i { font: 600 9px var(--f-ui); font-style: normal; color: var(--gold-lo); }
+.pl.win { background: var(--g-ink); color: var(--gold); } .pl.win i { color: var(--parch); }
+.pl.lose { opacity: .45; text-decoration: line-through; }
+.pl.tbd { color: #8E8473; font-family: var(--f-ui); }
+.champ { grid-column: 1 / -1; text-align: center; margin-top: 8px; font: 13px var(--f-jp); }
+.tnote { font: 11px/1.45 var(--f-ui); color: var(--parch-2); }
+.tnote b { color: var(--gold); }
+.busy { opacity: .6; pointer-events: none; }
+.door { position: absolute; left: 50%; bottom: 6px; translate: -50% 0; z-index: 6; font: 600 10px/1 var(--f-ui); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); background: var(--g-ink); border: 0; padding: 5px 9px; box-shadow: 0 0 0 1px var(--gold-lo); cursor: pointer; }
+.empty { padding: 10px 12px; font: 12px/1.5 var(--f-ui); color: var(--g-ink); background: var(--parch-2); }
+
+/* Civilization sleeve C: design/deck-cover.html, approved 2026-10-27. */
+.cover-token { display: inline-flex; flex-direction: column; position: relative; width: var(--cover-w); flex: none; text-align: center; color: var(--g-ink); line-height: 1; vertical-align: middle; }
+.cover-token [hidden] { display: none !important; }
+.cover-token .deck-object { display: flex; flex-direction: column; justify-content: center; gap: 4px; position: relative; width: 100%; aspect-ratio: 5 / 7; background: var(--parch); border: solid var(--sleeve); border-width: 5px 5px 8px; padding: 4px; isolation: isolate; outline: 2px solid var(--g-ink); outline-offset: -2px; clip-path: var(--notch); }
+.cover-token canvas { display: block; width: 100%; height: auto; aspect-ratio: 52 / 43; image-rendering: pixelated; background: var(--g-ink); border: 2px solid var(--g-ink); }
+.cover-cost { font: 600 12px var(--f-ui); align-self: flex-start; background: var(--gold); padding: 1px 4px; color: var(--g-ink); clip-path: var(--notch); }
+.cover-foot { font: 10px var(--f-ui); text-align: right; }
+.cover-ribbon { position: relative; display: block; padding: 5px 2px; min-height: 23px; background: var(--ox); color: var(--cream); border: 1px solid var(--gold-lo); font: 12px/1.1 var(--f-ui); overflow-wrap: anywhere; }
+.small-cover .cover-cost, .small-cover .cover-foot { display: none; }
+.small-cover .deck-object { padding: 2px; }
+.cover-crest { display: grid; place-items: center; gap: 3px; padding: 3px 1px; min-height: 40px; background: var(--g-ink); color: var(--gold); border: 1px solid var(--gold); }
+.cover-crest b { font: 18px/1 var(--f-display); }
+.cover-crest span { font: 8px/1.25 var(--f-jp); overflow-wrap: anywhere; }
+
+/* Cover strip A: keep the choices and actions outside the opponent scroll. */
+.stage.hall .mpanel.picking { top: 306px; bottom: 42px; padding: 0; display: block; overflow: visible; }
+.picking .fixed-panel { position: absolute; inset: 0 0 74px; display: flex; flex-direction: column; gap: 12px; padding: 4px; }
+.picking .own-top { flex: none; min-height: 0; max-height: 365px; display: flex; flex-direction: column; background: var(--g-ink); padding: 12px; border: 2px solid var(--gold-lo); }
+.picking .own-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 9px; color: var(--gold); font: 11px var(--f-ui); letter-spacing: .12em; text-transform: uppercase; }
+.picking .own-heading span:last-child { font-size: 11px; letter-spacing: 0; text-transform: none; color: var(--parch); }
+.picking .deck-strip { display: flex; gap: 10px; overflow-x: auto; align-items: start; padding: 8px 2px 6px; scrollbar-width: thin; scrollbar-color: var(--gold-lo) var(--g-ink); }
+.picking .strip-deck { position: relative; flex: 0 0 126px; background: var(--parch-2); color: var(--g-ink); padding: 8px 4px; display: grid; justify-items: center; gap: 4px; border: 0; border-bottom: 3px solid transparent; cursor: pointer; }
+.picking .strip-deck[aria-pressed="true"] { background: var(--cream); border-bottom-color: var(--gold); transform: translateY(-6px); }
+.picking .strip-deck small { font: 11px/1.3 var(--f-ui); }
+.picking .strip-deck .jp { font: 11px var(--f-jp); overflow-wrap: anywhere; }
+.picking .strip-deck:disabled { border-bottom: 3px dashed var(--ox); cursor: default; }
+.picking .deck-reason { color: var(--ox); }
+.picking .strip-nav { display: flex; flex: none; gap: 6px; justify-content: end; margin-bottom: 4px; }
+.picking .strip-nav button { min-height: 36px; min-width: 36px; padding: 4px 10px; background: var(--parch); color: var(--g-ink); font: 14px var(--f-ui); border: 0; cursor: pointer; }
+.picking .readiness-line { flex: none; min-height: 32px; margin-top: 6px; font: 12px/1.35 var(--f-ui); color: var(--cream); overflow-wrap: anywhere; }
+.picking .readiness-line strong { color: var(--gold); }
+.picking .opponent-scroll { flex: 1; min-height: 0; overflow-y: auto; display: grid; align-content: start; gap: 10px; padding: 4px; scrollbar-width: thin; scrollbar-color: var(--gold-lo) transparent; }
+.picking .fixed-actions { position: absolute; z-index: 6; left: 4px; right: 4px; bottom: 0; height: 70px; padding: 12px 0; display: flex; gap: 10px; background: var(--grout); border-top: 2px solid var(--gold-lo); }
+.picking .endturn { position: static; width: auto; min-width: 120px; height: 46px; margin: 0; padding: 10px 16px; font: 600 16px var(--f-ui); color: var(--cream); background: var(--ox); box-shadow: inset 0 0 0 2px var(--gold-lo); clip-path: none; }
+.picking .endturn.ghost { background: var(--grout); color: var(--parch); translate: none; filter: none; z-index: auto; }
+.picking .fixed-actions .endturn:last-child { flex: 1; }
+.picking .endturn:disabled { background: var(--g-ink); color: var(--parch-2); opacity: .65; }
+.picking .chips button { min-height: 38px; min-width: 38px; }
+.picking .who button { min-height: 120px; background: var(--g-ink); }
+.picking .who button[aria-pressed="true"] { background: var(--ox-2); }
+.picking .roll dt, .picking .mode p, .picking .deck small { color: var(--g-ink); }
+.stage.hall:has(.picking) .say { min-height: 60px; }
+.stage.hall:has(.picking) .say b { margin-bottom: 3px; }
+.stage.hall:has(.picking) .door { padding: 8px 12px; height: 36px; bottom: 2px; min-width: 130px; }
+.stage.hall :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.cover-origin { display: flex; align-items: center; gap: 10px; border-left: 4px solid var(--ox); }
+.cover-origin.rival { border-color: var(--navy); }
+.cover-origin > div { flex: 1; min-width: 0; }
+.cover-origin .on { font-size: 14px; overflow-wrap: anywhere; }
+.cover-origin dd { overflow-wrap: anywhere; }
+.cover-origin .rival-art { display: grid; justify-items: center; gap: 6px; flex: none; }
+.cover-origin .rival-art > canvas { width: 40px; height: 56px; image-rendering: pixelated; }
+
+/* Batch 5 draft: a summary row and a horizontal row of compact deck choices. */
+.picking .own-top { padding: 8px; max-height: 250px; }
+.picking .own-heading { align-items: center; gap: 8px; margin-bottom: 4px; }
+.picking .own-title { flex: 0 0 104px; }
+.picking .own-title small { display: block; margin-top: 3px; font: 10px/1.2 var(--f-ui); color: var(--parch); letter-spacing: 0; text-transform: none; }
+.picking .own-heading .readiness-line { flex: 1; min-width: 0; min-height: 0; margin: 0; font-size: 11px; letter-spacing: 0; text-transform: none; }
+.picking .strip-nav { margin: 0; gap: 4px; }
+.picking .strip-nav button { padding: 4px 8px; }
+.picking .deck-strip { flex: 1; min-height: 0; gap: 8px; padding: 2px 2px 6px; align-items: stretch; }
+.picking .strip-deck { flex: 0 0 224px; grid-template-columns: 36px minmax(0, 1fr); align-items: center; justify-items: stretch; gap: 8px; padding: 6px; text-align: left; }
+.picking .strip-deck[aria-pressed="true"] { transform: none; box-shadow: inset 0 0 0 2px var(--gold); }
+.picking .strip-copy { display: grid; gap: 3px; min-width: 0; overflow-wrap: anywhere; }
+.picking .strip-deck .cover-crest { min-height: 28px; }
+.picking .strip-deck .cover-crest span { display: none; }

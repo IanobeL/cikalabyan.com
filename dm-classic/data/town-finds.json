@@ -1,0 +1,25 @@
+{
+  "foods": [
+    { "id": "bread", "jp": "パン", "en": "Bread", "pct": 1, "flavour": "A small loaf, still soft at the centre." },
+    { "id": "grilled-fish", "jp": "焼き魚", "en": "Grilled fish", "pct": 2, "flavour": "Wrapped in paper from the harbour stall." },
+    { "id": "dango", "jp": "団子", "en": "Dango", "pct": 3, "flavour": "Three sweet bites before the next duel." },
+    { "id": "rice-ball", "jp": "おにぎり", "en": "Rice ball", "pct": 2, "flavour": "A little salt and a long walk home." },
+    { "id": "festival-cake", "jp": "祭りのケーキ", "en": "Festival cake", "pct": 5, "flavour": "Saved from the last evening of the fair." }
+  ],
+  "junk": [
+    { "id": "bent-spoon", "jp": "曲がったスプーン", "en": "Bent spoon", "flavour": "It has stirred its last cup of tea." },
+    { "id": "wet-newspaper", "jp": "濡れた新聞", "en": "Wet newspaper", "flavour": "Yesterday’s news, now unreadable." },
+    { "id": "single-sock", "jp": "片方の靴下", "en": "Single sock", "flavour": "Its other half has gone adventuring." },
+    { "id": "broken-umbrella-rib", "jp": "折れた傘の骨", "en": "Broken umbrella rib", "flavour": "One storm too many." },
+    { "id": "empty-sleeve-box", "jp": "空のスリーブ箱", "en": "Empty card sleeve box", "flavour": "The promise of protection, long gone." },
+    { "id": "cracked-die", "jp": "ひび割れたサイコロ", "en": "Cracked die", "flavour": "Even six feels unlucky." },
+    { "id": "faded-tournament-flyer", "jp": "色あせた大会チラシ", "en": "Faded 2002 tournament flyer", "flavour": "The champion’s name has washed away." },
+    { "id": "rusty-bottle-cap", "jp": "錆びた瓶のふた", "en": "Rusty bottle cap", "flavour": "No bottle remembers it." },
+    { "id": "pencil-stub", "jp": "短い鉛筆", "en": "Pencil stub", "flavour": "One last score could fit." },
+    { "id": "frayed-string", "jp": "ほどけたひも", "en": "Frayed string", "flavour": "It cannot hold a secret, or a parcel." }
+  ],
+  "dropWeights": { "junk": 45, "commons": 25, "food": 15, "fragment": 15 },
+  "fragmentWeights": { "U": 60, "R": 25, "VR": 10, "SR": 4, "UR": 1 },
+  "perPack": 6,
+  "binIds": ["north-row", "plaza", "south-row", "inn-lane", "pier"]
+}

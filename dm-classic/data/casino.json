@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "ruleVersion": "casino52-v1",
+  "caps": {
+    "stakeMin": 10,
+    "stakeMax": 50,
+    "stakeStep": 10,
+    "roundExposure": 50,
+    "pursePercent": 5,
+    "reserve": 100,
+    "dailyLoss": 200,
+    "openingLossPercent": 10,
+    "dailyProfit": 200,
+    "dailyTurnover": 300,
+    "betTickets": 3,
+    "blackjackHands": 12,
+    "consecutiveLosses": 3,
+    "cooldownMs": 300000,
+    "trades": 3,
+    "givenCopies": 6,
+    "takenCopies": 3,
+    "takenSingleValue": 600
+  },
+  "shoe": {
+    "name": "Casino 52",
+    "unlockYear": 2003,
+    "aceId": "dm01_100",
+    "cards": [
+      { "id": "dm01_100", "copies": 4, "value": 1 },
+      { "id": "dm01_069", "copies": 4, "value": 2 },
+      { "id": "dm01_106", "copies": 4, "value": 3 },
+      { "id": "dm01_022", "copies": 4, "value": 4 },
+      { "id": "dm01_018", "copies": 4, "value": 5 },
+      { "id": "dm01_008", "copies": 4, "value": 6 },
+      { "id": "dm01_s05", "copies": 4, "value": 7 },
+      { "id": "dm01_s03", "copies": 4, "value": 8 },
+      { "id": "dm02_018", "copies": 4, "value": 9 },
+      { "id": "dm03_006", "copies": 4, "value": 10 },
+      { "id": "dm05_s04", "copies": 4, "value": 10 },
+      { "id": "dm05_s01", "copies": 4, "value": 10 },
+      { "id": "dm05_s02", "copies": 4, "value": 10 }
+    ]
+  }
+}

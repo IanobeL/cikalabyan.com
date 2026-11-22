@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DM Classic · Card Shop</title>
+  <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#6B2B2B">
+  <link rel="stylesheet" href="./styles/fonts.css">
+  <link rel="stylesheet" href="./styles/game.css">
+  <link rel="stylesheet" href="./styles/shop.css">
+  <link rel="stylesheet" href="./styles/store-shelf.css">
+  <link rel="stylesheet" href="./styles/pack-opening.css">
+  <link rel="stylesheet" href="./styles/card-filters.css">
+  <link rel="stylesheet" href="./styles/effect-icons.css">
+  <link rel="stylesheet" href="./styles/numbers.css">
+</head>
+<body>
+  <div id="app"><div class="stage-box">
+        <div class="stage shop bk-1" id="stage" aria-label="Card shop interior">
+          <canvas id="scene" width="180" height="113"></canvas>
+          <div class="sign">Card Shop<small>カードショップ</small></div>
+          <div class="purse"><b id="purse">10,000 G</b></div>
+          <button class="hot" id="h-shelf" data-tab="shelf" style="left:12px;top:60px;width:330px;height:150px" aria-label="Pack shelf"><span>Pack shelf</span></button>
+          <button class="hot" id="h-counter" data-tab="counter" style="left:352px;top:150px;width:176px;height:120px" aria-label="Counter"><span>Counter · decks</span></button>
+          <button class="hot" id="h-binder" data-tab="binder" style="left:12px;top:228px;width:120px;height:84px" aria-label="Binder case"><span>Binder case</span></button>
+          <button class="hot" id="h-sell" data-tab="sell" style="left:390px;top:100px;width:80px;height:50px" aria-label="Shopkeeper"><span>Sell cards</span></button>
+          <button class="hot" id="h-door" style="left:226px;top:300px;width:88px;height:39px" aria-label="Door to the town"><span>To the town</span></button>
+          <div class="ledger">
+            <div class="tabs" id="tabs">
+              <button data-tab="shelf" aria-pressed="true"><i>棚</i>Packs</button>
+              <button data-tab="counter" aria-pressed="false"><i>カウンター</i>Decks</button>
+              <button data-tab="binder" aria-pressed="false"><i>バインダー</i>Singles</button>
+              <button data-tab="sell" aria-pressed="false"><i>買取</i>Sell</button>
+            </div>
+            <div class="body" id="body"></div>
+          </div>
+          <div class="fx" id="fx"></div><div class="ov" id="ov"></div><div class="vignette"></div><div class="grain"></div>
+        </div>
+  </div></div>
+  <script type="module" src="./ui/pages/shop.js"></script>
+</body>
+</html>

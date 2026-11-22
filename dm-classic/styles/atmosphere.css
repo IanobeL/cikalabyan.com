@@ -1,0 +1,74 @@
+/* Optional table atmosphere. All selectors are gated; no live table imports this draft. */
+.stage {
+  --bark: #5A3F28;
+  --wood: #6A4A2C;
+  --wood-lo: #3E2A1A;
+}
+
+.atm-scene, .atm-scene *, .atm-scene *::before, .atm-scene *::after { pointer-events: none; }
+.atm-scene { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.atm-lamp, .atm-dust, .atm-dressing { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+.atm-light .atm-lamp {
+  display: block;
+  background: radial-gradient(ellipse at 12% 10%, color-mix(in srgb, var(--cream) 16%, transparent) 0%, color-mix(in srgb, var(--gold) 9%, transparent) 36%, transparent 70%, color-mix(in srgb, var(--g-ink) 6%, transparent) 100%);
+  opacity: .72;
+  animation: atm-lamplight 7968ms infinite;
+}
+/* Each segment lasts an integral number of 83 ms frames. Flicker stays within +/-3%. */
+@keyframes atm-lamplight {
+  0%, 100% { opacity: .72; animation-timing-function: steps(24, end); }
+  25% { opacity: .7416; animation-timing-function: steps(8, end); }
+  33.333333% { opacity: .7056; animation-timing-function: steps(32, end); }
+  66.666667% { opacity: .7344; animation-timing-function: steps(16, end); }
+  83.333333% { opacity: .6984; animation-timing-function: steps(16, end); }
+}
+.atm-light .atm-dust { display: block; }
+.atm-dust i {
+  position: absolute; width: 2px; height: 2px; background: var(--parch); opacity: .2;
+}
+
+/* Only the visual face/back transforms. Parent rotate/translate, mana positions, WAAPI,
+   selection shadows, raised states, opponent orientation and all hand hit strips stay owned by game.css. */
+.atm-tilt > .zone :is(#my-battle, #opp-battle, #my-shields, #opp-shields, #my-mana, #opp-mana) .card[data-iid] > :is(.face, .back),
+.atm-tilt > .col > .pile > .card > :is(.face, .back) {
+  transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(var(--tilt, 0deg));
+}
+.atm-tilt > .zone :is(#my-battle, #opp-battle, #my-shields, #opp-shields, #my-mana, #opp-mana) .card[data-iid]::before,
+.atm-tilt > .col > .pile > .card::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none; clip-path: var(--notch);
+  background: color-mix(in srgb, var(--g-ink) 38%, transparent);
+  transform: translate(calc(var(--dx, 0px) + 2px), calc(var(--dy, 0px) + 2px)) rotate(var(--tilt, 0deg));
+}
+
+.atm-props .atm-dressing { display: block; }
+.atm-tea { opacity: .24; }
+.atm-coins { opacity: .64; }
+.atm-inkwell { opacity: .7; }
+.atm-wax { opacity: .36; }
+
+/* Inset tooling never changes the zone dimensions or the card layout. */
+.atm-frames > .zone {
+  box-shadow: inset 0 0 0 2px var(--wood-lo), inset 0 4px 0 var(--wood), inset 0 -4px 0 var(--bark), inset 4px 0 0 color-mix(in srgb, var(--gold-lo) 65%, var(--wood-lo)), inset -4px 0 0 var(--wood);
+}
+.atm-frames > .zone::after {
+  content: ''; position: absolute; inset: 2px; pointer-events: none;
+  background: linear-gradient(var(--gold-lo), var(--gold-lo)) left top / 2px 2px no-repeat,
+    linear-gradient(var(--gold-lo), var(--gold-lo)) right top / 2px 2px no-repeat,
+    linear-gradient(var(--gold-lo), var(--gold-lo)) left bottom / 2px 2px no-repeat,
+    linear-gradient(var(--gold-lo), var(--gold-lo)) right bottom / 2px 2px no-repeat;
+}
+.atm-frames > .zone::before, .atm-frames > .col[data-label]::before {
+  width: max-content; right: auto; left: 8px; top: 0; padding: 0 4px; height: 12px;
+  font: 9px/12px var(--f-ui); letter-spacing: .16em; color: var(--parch-2); pointer-events: none;
+  background: color-mix(in srgb, var(--gold-lo) 48%, var(--g-ink));
+  box-shadow: inset 0 2px 0 color-mix(in srgb, var(--gold-lo) 70%, var(--g-ink)), inset 0 -2px 0 var(--wood-lo);
+  text-shadow: 0 2px 0 var(--g-ink);
+}
+.atm-frames > .col[data-label]::before { left: 50%; translate: -50% 0; }
+
+.atm-reduce .atm-lamp, .atm-reduce .atm-scene * { animation: none !important; }
+.atm-reduce .atm-dust { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .atm-scene * { animation: none !important; }
+  .atm-light .atm-dust { display: none; }
+}

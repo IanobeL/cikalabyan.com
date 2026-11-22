@@ -1,0 +1,2219 @@
+{
+  "schemaVersion": 1,
+  "accessed": "2026-10-23",
+  "decks": [
+    {
+      "personality": "hot_blooded_hero",
+      "id": "hist-fire-dragon-beatdown",
+      "name": "勝舞火炎デッキ (Shobu Fire / mono-fire dragon beatdown)",
+      "era": 2002,
+      "archetype": "fire-dragon-beatdown",
+      "source": {
+        "url": "https://dmwiki.net/DMC-01",
+        "accessed": "2026-10-23",
+        "quote": "2002年12月19日発売。"
+      },
+      "countsSourced": true,
+      "core": [
+        {
+          "card": "dm01_008",
+          "n": 1
+        },
+        {
+          "card": "dm01_032",
+          "n": 1
+        },
+        {
+          "card": "dm03_015",
+          "n": 1
+        },
+        {
+          "card": "dm02_017",
+          "n": 1
+        },
+        {
+          "card": "dm01_031",
+          "n": 1
+        },
+        {
+          "card": "dm02_031",
+          "n": 2
+        },
+        {
+          "card": "dm01_059",
+          "n": 2
+        },
+        {
+          "card": "dm01_098",
+          "n": 3
+        },
+        {
+          "card": "dm01_100",
+          "n": 3
+        },
+        {
+          "card": "dm02_050",
+          "n": 3
+        },
+        {
+          "card": "dm01_095",
+          "n": 3
+        },
+        {
+          "card": "dm02_049",
+          "n": 3
+        },
+        {
+          "card": "dm03_050",
+          "n": 3
+        },
+        {
+          "card": "dm03_048",
+          "n": 4
+        },
+        {
+          "card": "dm01_097",
+          "n": 4
+        },
+        {
+          "card": "dm01_064",
+          "n": 2
+        },
+        {
+          "card": "dm01_101",
+          "n": 3
+        }
+      ],
+      "flex": [],
+      "notes": "All 40 core quantities are copied from the source contents table; flex is empty. The source gives the release date and a complete 40-card contents table with individual quantities. This is a historical retail deck, not a claimed tournament-winning list. No listed contents omitted. Era is the year the retail deck entered play; no individual player or tournament is claimed. Validation: era 2002, regular, seed 1, banList {}; 40/40 core copies kept, 0 substituted, 0 game-designed flex slots; legal 40-card result. Fire-only attackers and Bolshack match fire, finisher and beater tastes. Risk +0.1 fits attacking into a dragon finish; this is deliberately the modest 2002 retail power level."
+    },
+    {
+      "personality": "speed_kid",
+      "id": "hist-fire-nature-rush",
+      "name": "赤緑速攻 (Fire/Nature mana-evolution rush)",
+      "era": 2008,
+      "archetype": "fire-nature-rush",
+      "source": {
+        "url": "https://dmwiki.net/%E3%80%90%E8%B5%A4%E7%B7%91%E9%80%9F%E6%94%BB%E3%80%91",
+        "accessed": "2026-10-23",
+        "quote": "【マナ進化速攻】"
+      },
+      "countsSourced": false,
+      "core": [
+        {
+          "card": "dm01_100",
+          "n": 1
+        },
+        {
+          "card": "dm03_054",
+          "n": 1
+        },
+        {
+          "card": "dm11_054",
+          "n": 1
+        },
+        {
+          "card": "dm10_068",
+          "n": 1
+        },
+        {
+          "card": "dm06_033",
+          "n": 1
+        },
+        {
+          "card": "dm14_033",
+          "n": 1
+        },
+        {
+          "card": "dm21_030",
+          "n": 1
+        },
+        {
+          "card": "dm08_055",
+          "n": 1
+        },
+        {
+          "card": "dm28_108",
+          "n": 1
+        },
+        {
+          "card": "dm28_064",
+          "n": 1
+        },
+        {
+          "card": "dm06_098",
+          "n": 1
+        },
+        {
+          "card": "dm28_007",
+          "n": 1
+        },
+        {
+          "card": "dm06_064",
+          "n": 1
+        },
+        {
+          "card": "dm03_051",
+          "n": 1
+        }
+      ],
+      "flex": [
+        {
+          "slots": 3,
+          "role": "aggro",
+          "candidates": [
+            {
+              "card": "dm01_100",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 1,
+          "role": "aggro",
+          "candidates": [
+            {
+              "card": "dm03_054",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 1,
+          "role": "aggro",
+          "candidates": [
+            {
+              "card": "dm11_054",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 3,
+          "role": "aggro",
+          "candidates": [
+            {
+              "card": "dm10_068",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 2,
+          "role": "blocker_hate",
+          "candidates": [
+            {
+              "card": "dm06_033",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 2,
+          "role": "aggro",
+          "candidates": [
+            {
+              "card": "dm14_033",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 2,
+          "role": "aggro",
+          "candidates": [
+            {
+              "card": "dm21_030",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 1,
+          "role": "beater",
+          "candidates": [
+            {
+              "card": "dm08_055",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 2,
+          "role": "ramp",
+          "candidates": [
+            {
+              "card": "dm28_108",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 2,
+          "role": "aggro",
+          "candidates": [
+            {
+              "card": "dm06_098",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 3,
+          "role": "evolution",
+          "candidates": [
+            {
+              "card": "dm28_007",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 2,
+          "role": "blocker_hate",
+          "candidates": [
+            {
+              "card": "dm06_064",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 2,
+          "role": "removal",
+          "candidates": [
+            {
+              "card": "dm03_051",
+              "w": 1
+            }
+          ]
+        }
+      ],
+      "notes": "The source names archetype cards without an exact decklist. Each n=1 is a minimum implied by inclusion, not an asserted historical one-of. Additional copies and all other cards are explicitly game-designed flex. The history section identifies DM-28 mana-evolution rush with Bladeglenoh Max and Huckle Kirinsoya. Its candidate table names the other selected era-legal cards but supplies no 2008 list quantities. Later additions such as Taiga, Kodamanma and invasion cards are excluded. Huckle Kirinsoya remains a sourced anchor despite incomplete support; its replacement loses the original mana-evolution and shield-force role. Validation: era 2008, regular, seed 1, banList {}; 13/14 core copies kept, 1 substituted, 26 game-designed flex slots; legal 40-card result. Fire/nature and cheap attacks directly match aggro tastes. Risk +0.35 supports pressure and fast evolution. The 2008 version gives this opponent a distinct plan from the earlier retail fire/nature deck."
+    },
+    {
+      "personality": "cool_strategist",
+      "id": "hist-aquan-three-color-control",
+      "name": "アクアンホワイトブラック (Aquan Light/Water/Darkness control)",
+      "era": 2004,
+      "archetype": "aquan-three-color-control",
+      "source": {
+        "url": "https://dmwiki.net/%E3%80%90%E3%82%A2%E3%82%AF%E3%82%A2%E3%83%B3%E3%83%9B%E3%83%AF%E3%82%A4%E3%83%88%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%E3%80%91",
+        "accessed": "2026-10-23",
+        "quote": "【白青黒コントロール】"
+      },
+      "countsSourced": false,
+      "core": [
+        {
+          "card": "dm04_010",
+          "n": 1
+        },
+        {
+          "card": "dm08_014",
+          "n": 1
+        },
+        {
+          "card": "dm04_024",
+          "n": 1
+        },
+        {
+          "card": "dm09_s01",
+          "n": 1
+        },
+        {
+          "card": "dmc38_009",
+          "n": 1
+        },
+        {
+          "card": "dm09_014",
+          "n": 1
+        },
+        {
+          "card": "dm06_057",
+          "n": 1
+        }
+      ],
+      "flex": [
+        {
+          "slots": 3,
+          "role": "draw",
+          "candidates": [
+            {
+              "card": "dm04_010",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 3,
+          "role": "discard",
+          "candidates": [
+            {
+              "card": "dm08_014",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 2,
+          "role": "draw",
+          "candidates": [
+            {
+              "card": "dm04_024",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 1,
+          "role": "beater",
+          "candidates": [
+            {
+              "card": "dm09_s01",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 4,
+          "role": "blocker",
+          "candidates": [
+            {
+              "card": "dm01_076",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 4,
+          "role": "blocker",
+          "candidates": [
+            {
+              "card": "dm10_014",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 4,
+          "role": "blocker",
+          "candidates": [
+            {
+              "card": "dm09_037",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 4,
+          "role": "blocker",
+          "candidates": [
+            {
+              "card": "dm10_062",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 3,
+          "role": "shield_trigger",
+          "candidates": [
+            {
+              "card": "dm01_015",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 3,
+          "role": "removal",
+          "candidates": [
+            {
+              "card": "dm01_027",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 2,
+          "role": "finisher",
+          "candidates": [
+            {
+              "card": "dm09_001",
+              "w": 1
+            }
+          ]
+        }
+      ],
+      "notes": "The source names archetype cards without an exact decklist. Each n=1 is a minimum implied by inclusion, not an asserted historical one-of. Additional copies and all other cards are explicitly game-designed flex. The source places the archetype at the introduction of multicolor cards in the Eternal Arms era, and names Aquan, Skeleton Vice, Mist Rias, Petrova and Dark Hydra as its draw, disruption and board engines. Lost Charger and Hell Slash are explicitly named alternate deck-out tools. Post-era repair cards are excluded. Dark Hydra really debuted in DMC-13; this registry only has dmc38_009 (2007) and incomplete support. It is retained in core as evidence and substituted, not relabeled as a 2007 archetype. Validation: era 2004, regular, seed 1, banList {}; 6/7 core copies kept, 1 substituted, 33 game-designed flex slots; legal 40-card result. All three preferred civilizations are present. Draw, removal and defensive board development match the calculating style and risk -0.15."
+    },
+    {
+      "personality": "neighborhood_kid",
+      "id": "hist-retail-fire-nature-beatdown",
+      "name": "超速!火竜デッキ (Dragon Strikes / Fire-Nature beatdown)",
+      "era": 2003,
+      "archetype": "retail-fire-nature-beatdown",
+      "source": {
+        "url": "https://dmwiki.net/DMC-06",
+        "accessed": "2026-10-23",
+        "quote": "2003年8月8日発売。"
+      },
+      "countsSourced": true,
+      "core": [
+        {
+          "card": "dm02_004",
+          "n": 1
+        },
+        {
+          "card": "dm03_015",
+          "n": 2
+        },
+        {
+          "card": "dm05_015",
+          "n": 1
+        },
+        {
+          "card": "dm01_029",
+          "n": 1
+        },
+        {
+          "card": "dm05_030",
+          "n": 2
+        },
+        {
+          "card": "dm05_031",
+          "n": 2
+        },
+        {
+          "card": "dm01_063",
+          "n": 1
+        },
+        {
+          "card": "dm06_060",
+          "n": 2
+        },
+        {
+          "card": "dm06_064",
+          "n": 1
+        },
+        {
+          "card": "dm05_048",
+          "n": 2
+        },
+        {
+          "card": "dm06_098",
+          "n": 2
+        },
+        {
+          "card": "dm06_099",
+          "n": 3
+        },
+        {
+          "card": "dm05_050",
+          "n": 2
+        },
+        {
+          "card": "dm03_050",
+          "n": 3
+        },
+        {
+          "card": "dm04_050",
+          "n": 2
+        },
+        {
+          "card": "dm01_100",
+          "n": 2
+        },
+        {
+          "card": "dm03_051",
+          "n": 2
+        },
+        {
+          "card": "dm05_035",
+          "n": 2
+        },
+        {
+          "card": "dm01_106",
+          "n": 3
+        },
+        {
+          "card": "dm01_110",
+          "n": 2
+        },
+        {
+          "card": "dm06_110",
+          "n": 2
+        }
+      ],
+      "flex": [],
+      "notes": "All 40 core quantities are copied from the source contents table; flex is empty. The source gives the release date and a complete 40-card contents table with individual quantities. This is a historical retail deck, not a claimed tournament-winning list. No listed contents omitted. Era is the year the retail deck entered play; no individual player or tournament is claimed. Validation: era 2003, regular, seed 1, banList {}; 40/40 core copies kept, 0 substituted, 0 game-designed flex slots; legal 40-card result. The name and beater taste fit an accessible retail deck full of impressive dragons and wyverns. It has no civilization preference and risk 0; nature helps cast the expensive creatures without requiring a specialist combo."
+    },
+    {
+      "personality": "iron_guardian",
+      "id": "hist-light-fire-blocker-control",
+      "name": "殺戮!雷神デッキ (Lightning Thunder / blocker control)",
+      "era": 2003,
+      "archetype": "light-fire-blocker-control",
+      "source": {
+        "url": "https://dmwiki.net/DMC-05",
+        "accessed": "2026-10-23",
+        "quote": "2003年8月8日発売。"
+      },
+      "countsSourced": true,
+      "core": [
+        {
+          "card": "dm05_001",
+          "n": 1
+        },
+        {
+          "card": "dm01_015",
+          "n": 1
+        },
+        {
+          "card": "dm04_021",
+          "n": 2
+        },
+        {
+          "card": "dm05_021",
+          "n": 2
+        },
+        {
+          "card": "dm06_041",
+          "n": 1
+        },
+        {
+          "card": "dm04_022",
+          "n": 2
+        },
+        {
+          "card": "dm03_021",
+          "n": 2
+        },
+        {
+          "card": "dm06_071",
+          "n": 1
+        },
+        {
+          "card": "dm06_072",
+          "n": 1
+        },
+        {
+          "card": "dm06_073",
+          "n": 3
+        },
+        {
+          "card": "dm02_038",
+          "n": 2
+        },
+        {
+          "card": "dm06_074",
+          "n": 2
+        },
+        {
+          "card": "dm04_039",
+          "n": 1
+        },
+        {
+          "card": "dm06_075",
+          "n": 1
+        },
+        {
+          "card": "dm06_077",
+          "n": 2
+        },
+        {
+          "card": "dm06_078",
+          "n": 3
+        },
+        {
+          "card": "dm01_032",
+          "n": 3
+        },
+        {
+          "card": "dm06_063",
+          "n": 1
+        },
+        {
+          "card": "dm05_048",
+          "n": 2
+        },
+        {
+          "card": "dm06_100",
+          "n": 3
+        },
+        {
+          "card": "dm02_051",
+          "n": 2
+        },
+        {
+          "card": "dm03_051",
+          "n": 2
+        }
+      ],
+      "flex": [],
+      "notes": "All 40 core quantities are copied from the source contents table; flex is empty. The source gives the release date and a complete 40-card contents table with individual quantities. This is a historical retail deck, not a claimed tournament-winning list. No listed contents omitted. Era is the year the retail deck entered play; no individual player or tournament is claimed. Validation: era 2003, regular, seed 1, banList {}; 40/40 core copies kept, 0 substituted, 0 game-designed flex slots; legal 40-card result. The source explicitly describes defense through blockers and removal. Light is the majority civilization, with Holy Awe and protective creatures matching blocker, defense and shield-trigger tastes at risk -0.3; fire supplies removal."
+    },
+    {
+      "personality": "graveyard_mage",
+      "id": "hist-darkness-recursion-control",
+      "name": "黒城暗黒デッキ (Kokujo Darkness / graveyard control)",
+      "era": 2002,
+      "archetype": "darkness-recursion-control",
+      "source": {
+        "url": "https://dmwiki.net/DMC-02",
+        "accessed": "2026-10-23",
+        "quote": "2002年12月19日発売。"
+      },
+      "countsSourced": true,
+      "core": [
+        {
+          "card": "dm01_006",
+          "n": 1
+        },
+        {
+          "card": "dm01_027",
+          "n": 1
+        },
+        {
+          "card": "dm03_013",
+          "n": 1
+        },
+        {
+          "card": "dm03_012",
+          "n": 1
+        },
+        {
+          "card": "dm01_024",
+          "n": 1
+        },
+        {
+          "card": "dm01_058",
+          "n": 2
+        },
+        {
+          "card": "dm02_028",
+          "n": 2
+        },
+        {
+          "card": "dm03_027",
+          "n": 2
+        },
+        {
+          "card": "dm01_089",
+          "n": 3
+        },
+        {
+          "card": "dm01_088",
+          "n": 3
+        },
+        {
+          "card": "dm03_046",
+          "n": 3
+        },
+        {
+          "card": "dm01_093",
+          "n": 3
+        },
+        {
+          "card": "dm01_094",
+          "n": 1
+        },
+        {
+          "card": "dm02_045",
+          "n": 3
+        },
+        {
+          "card": "dm01_087",
+          "n": 4
+        },
+        {
+          "card": "dm03_045",
+          "n": 3
+        },
+        {
+          "card": "dm01_091",
+          "n": 2
+        },
+        {
+          "card": "dm01_090",
+          "n": 4
+        }
+      ],
+      "flex": [],
+      "notes": "All 40 core quantities are copied from the source contents table; flex is empty. The source gives the release date and a complete 40-card contents table with individual quantities. This is a historical retail deck, not a claimed tournament-winning list. No listed contents omitted. Era is the year the retail deck entered play; no individual player or tournament is claimed. Validation: era 2002, regular, seed 1, banList {}; 40/40 core copies kept, 0 substituted, 0 game-designed flex slots; legal 40-card result. Darkness, Gigargon, Gamil and Dark Reversal fit recursion and removal. Risk 0 suits the steady exchange-and-recover plan without claiming a later reanimation combo."
+    },
+    {
+      "personality": "earth_grower",
+      "id": "hist-leaf-mobius-ramp",
+      "name": "ターボメビウス (Turbo Mobius ramp control)",
+      "era": 2003,
+      "archetype": "leaf-mobius-ramp",
+      "source": {
+        "url": "https://dmwiki.net/%E3%80%90%E3%82%BF%E3%83%BC%E3%83%9C%E3%83%A1%E3%83%93%E3%82%A6%E3%82%B9%E3%80%91",
+        "accessed": "2026-10-23",
+        "quote": "マナ、ハンドアドバンテージ"
+      },
+      "countsSourced": false,
+      "core": [
+        {
+          "card": "dm04_002",
+          "n": 1
+        },
+        {
+          "card": "dm04_043",
+          "n": 1
+        },
+        {
+          "card": "dm07_035",
+          "n": 1
+        },
+        {
+          "card": "dm06_110",
+          "n": 1
+        },
+        {
+          "card": "dm06_085",
+          "n": 1
+        },
+        {
+          "card": "dm01_052",
+          "n": 1
+        },
+        {
+          "card": "dm07_017",
+          "n": 1
+        },
+        {
+          "card": "dm02_029",
+          "n": 1
+        },
+        {
+          "card": "dm06_s08",
+          "n": 1
+        },
+        {
+          "card": "dm06_008",
+          "n": 1
+        },
+        {
+          "card": "dm06_031",
+          "n": 1
+        }
+      ],
+      "flex": [
+        {
+          "slots": 3,
+          "role": "draw",
+          "candidates": [
+            {
+              "card": "dm04_002",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 3,
+          "role": "evolution_base",
+          "candidates": [
+            {
+              "card": "dm04_043",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 3,
+          "role": "ramp",
+          "candidates": [
+            {
+              "card": "dm07_035",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 3,
+          "role": "ramp",
+          "candidates": [
+            {
+              "card": "dm06_110",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 3,
+          "role": "draw",
+          "candidates": [
+            {
+              "card": "dm06_085",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 3,
+          "role": "draw",
+          "candidates": [
+            {
+              "card": "dm01_052",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 3,
+          "role": "removal",
+          "candidates": [
+            {
+              "card": "dm07_017",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 2,
+          "role": "discard",
+          "candidates": [
+            {
+              "card": "dm02_029",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 2,
+          "role": "finisher",
+          "candidates": [
+            {
+              "card": "dm06_s08",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 1,
+          "role": "finisher",
+          "candidates": [
+            {
+              "card": "dm06_008",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 1,
+          "role": "finisher",
+          "candidates": [
+            {
+              "card": "dm06_031",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 2,
+          "role": "evolution_base",
+          "candidates": [
+            {
+              "card": "dm06_083",
+              "w": 1
+            }
+          ]
+        }
+      ],
+      "notes": "The source names archetype cards without an exact decklist. Each n=1 is a minimum implied by inclusion, not an asserted historical one-of. Additional copies and all other cards are explicitly game-designed flex. The historical opening describes Marine Flower into Astral Reef and Mobius Charger, then large removal/discard spells and Bolmeteus or Invincible Fortress. Fairy Life, Energy Light, Cyber Brain and Bazagazeal are named support cards. The later modern-version section and Lagmar (2006) are excluded. Optional Hell Slash is omitted to distinguish this ramp-finisher version from the veteran deck. Validation: era 2003, regular, seed 1, banList {}; 11/11 core copies kept, 0 substituted, 29 game-designed flex slots; legal 40-card result. Nature mana growth into large finishers matches ramp and beater tastes and the mana-target bias. Risk 0 favors building resources before committing to the finish."
+    },
+    {
+      "personality": "hand_hate_shadow",
+      "id": "hist-darkness-water-hand-control",
+      "name": "邪将!奈落デッキ (Endless Black Hole / discard control)",
+      "era": 2003,
+      "archetype": "darkness-water-hand-control",
+      "source": {
+        "url": "https://dmwiki.net/DMC-08",
+        "accessed": "2026-10-23",
+        "quote": "2003年8月8日発売。"
+      },
+      "countsSourced": true,
+      "core": [
+        {
+          "card": "dm04_003",
+          "n": 1
+        },
+        {
+          "card": "dm06_027",
+          "n": 1
+        },
+        {
+          "card": "dm03_013",
+          "n": 2
+        },
+        {
+          "card": "dm05_027",
+          "n": 2
+        },
+        {
+          "card": "dm04_028",
+          "n": 1
+        },
+        {
+          "card": "dm04_030",
+          "n": 2
+        },
+        {
+          "card": "dm04_029",
+          "n": 2
+        },
+        {
+          "card": "dm02_029",
+          "n": 1
+        },
+        {
+          "card": "dm04_045",
+          "n": 2
+        },
+        {
+          "card": "dm05_045",
+          "n": 2
+        },
+        {
+          "card": "dm02_045",
+          "n": 3
+        },
+        {
+          "card": "dm01_093",
+          "n": 2
+        },
+        {
+          "card": "dm01_094",
+          "n": 2
+        },
+        {
+          "card": "dm02_044",
+          "n": 2
+        },
+        {
+          "card": "dm01_020",
+          "n": 1
+        },
+        {
+          "card": "dm06_048",
+          "n": 1
+        },
+        {
+          "card": "dm04_026",
+          "n": 1
+        },
+        {
+          "card": "dm05_043",
+          "n": 2
+        },
+        {
+          "card": "dm06_082",
+          "n": 3
+        },
+        {
+          "card": "dm06_084",
+          "n": 3
+        },
+        {
+          "card": "dm06_085",
+          "n": 1
+        },
+        {
+          "card": "dm01_086",
+          "n": 3
+        }
+      ],
+      "flex": [],
+      "notes": "All 40 core quantities are copied from the source contents table; flex is empty. The source gives the release date and a complete 40-card contents table with individual quantities. This is a historical retail deck, not a claimed tournament-winning list. No listed contents omitted. Era is the year the retail deck entered play; no individual player or tournament is claimed. Validation: era 2003, regular, seed 1, banList {}; 40/40 core copies kept, 0 substituted, 0 game-designed flex slots; legal 40-card result. Quakes, Lost Soul, Ghost Touch and Horrid Worm match darkness, discard and removal tastes. Water bounce complements hand destruction; risk -0.1 fits weakening the opponent before attacking."
+    },
+    {
+      "personality": "gambler",
+      "id": "hist-bolbal-steroid",
+      "name": "ボルバルステロイド (Bolbal Fire/Nature all-in beatdown)",
+      "era": 2004,
+      "archetype": "bolbal-steroid",
+      "source": {
+        "url": "https://dmwiki.net/%E3%80%90%E3%83%9C%E3%83%AB%E3%83%90%E3%83%AB%E3%82%B9%E3%83%86%E3%83%AD%E3%82%A4%E3%83%89%E3%80%91",
+        "accessed": "2026-10-23",
+        "quote": "最も初期型"
+      },
+      "countsSourced": false,
+      "core": [
+        {
+          "card": "dm10_009",
+          "n": 1
+        },
+        {
+          "card": "dm10_035",
+          "n": 1
+        },
+        {
+          "card": "dm10_068",
+          "n": 1
+        },
+        {
+          "card": "dm06_033",
+          "n": 1
+        },
+        {
+          "card": "dm10_067",
+          "n": 1
+        },
+        {
+          "card": "dm05_015",
+          "n": 1
+        },
+        {
+          "card": "dm08_032",
+          "n": 1
+        },
+        {
+          "card": "dm07_017",
+          "n": 1
+        },
+        {
+          "card": "dm10_036",
+          "n": 4
+        },
+        {
+          "card": "dm04_055",
+          "n": 1
+        },
+        {
+          "card": "dm05_048",
+          "n": 1
+        },
+        {
+          "card": "dm01_106",
+          "n": 1
+        },
+        {
+          "card": "dm01_s07",
+          "n": 1
+        },
+        {
+          "card": "dm03_032",
+          "n": 1
+        }
+      ],
+      "flex": [
+        {
+          "slots": 3,
+          "role": "finisher",
+          "candidates": [
+            {
+              "card": "dm10_009",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 3,
+          "role": "ramp",
+          "candidates": [
+            {
+              "card": "dm10_035",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 3,
+          "role": "aggro",
+          "candidates": [
+            {
+              "card": "dm10_068",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 2,
+          "role": "blocker_hate",
+          "candidates": [
+            {
+              "card": "dm06_033",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 3,
+          "role": "ramp",
+          "candidates": [
+            {
+              "card": "dm10_067",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 1,
+          "role": "finisher",
+          "candidates": [
+            {
+              "card": "dm05_015",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 2,
+          "role": "removal",
+          "candidates": [
+            {
+              "card": "dm08_032",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 1,
+          "role": "removal",
+          "candidates": [
+            {
+              "card": "dm07_017",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 1,
+          "role": "shield_trigger",
+          "candidates": [
+            {
+              "card": "dm04_055",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 1,
+          "role": "blocker_hate",
+          "candidates": [
+            {
+              "card": "dm05_048",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 3,
+          "role": "ramp",
+          "candidates": [
+            {
+              "card": "dm01_106",
+              "w": 1
+            }
+          ]
+        }
+      ],
+      "notes": "Mother Earth has a source-stated count of 4; every other core card is a one-copy inclusion minimum, so countsSourced is false. The source dates the first version to DM-10 and reports an Eternal League Chubu Open win. It names the selected early cards and explicitly says Mother Earth was played as four copies; no complete counted list is supplied. Hell Scrapper (2005), the PS2-game variant and later Bolbal forms are excluded from the 2004 core. banList is empty by instruction, not a claim of legality under current restrictions. Validation: era 2004, regular, seed 1, banList {}; 17/17 core copies kept, 0 substituted, 23 game-designed flex slots; legal 40-card result. Bolbal grants an extra turn followed by a forced loss, a direct fit for risk +0.8 and finisher taste. Mother Earth and Solitary Horn support the shield-trigger taste without forcing a civilization preference."
+    },
+    {
+      "personality": "cautious_veteran",
+      "id": "hist-totem-library-out",
+      "name": "化身コン (Blessing Totem library-out control)",
+      "era": 2003,
+      "archetype": "totem-library-out",
+      "source": {
+        "url": "https://dmwiki.net/%E3%80%90%E5%8C%96%E8%BA%AB%E3%82%B3%E3%83%B3%E3%80%91",
+        "accessed": "2026-10-23",
+        "quote": "ライブラリアウトデッキ"
+      },
+      "countsSourced": false,
+      "core": [
+        {
+          "card": "dm06_057",
+          "n": 1
+        },
+        {
+          "card": "dm06_066",
+          "n": 1
+        },
+        {
+          "card": "dm06_052",
+          "n": 2
+        },
+        {
+          "card": "dm01_089",
+          "n": 1
+        },
+        {
+          "card": "dm02_054",
+          "n": 1
+        }
+      ],
+      "flex": [
+        {
+          "slots": 2,
+          "role": "removal",
+          "candidates": [
+            {
+              "card": "dm06_057",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 3,
+          "role": "recursion",
+          "candidates": [
+            {
+              "card": "dm06_066",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 2,
+          "role": "recursion",
+          "candidates": [
+            {
+              "card": "dm06_052",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 3,
+          "role": "blocker",
+          "candidates": [
+            {
+              "card": "dm01_089",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 3,
+          "role": "ramp",
+          "candidates": [
+            {
+              "card": "dm02_054",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 4,
+          "role": "ramp",
+          "candidates": [
+            {
+              "card": "dm01_106",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 4,
+          "role": "ramp",
+          "candidates": [
+            {
+              "card": "dm06_110",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 4,
+          "role": "draw",
+          "candidates": [
+            {
+              "card": "dm01_052",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 3,
+          "role": "removal",
+          "candidates": [
+            {
+              "card": "dm02_032",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 2,
+          "role": "removal",
+          "candidates": [
+            {
+              "card": "dm01_101",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 2,
+          "role": "removal",
+          "candidates": [
+            {
+              "card": "dm01_086",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 2,
+          "role": "removal",
+          "candidates": [
+            {
+              "card": "dm01_027",
+              "w": 1
+            }
+          ]
+        }
+      ],
+      "notes": "Mystic Creation uses n=2 because the loop explicitly requires a second copy; all other named inclusions use n=1. These are lower bounds, not sourced exact totals. The DM-06 account describes recycling Hell Slash through Blessing Totem and Mystic Creation. It explicitly returns a second Mystic Creation in the loop, implying at least two. Bloody Squito and Love Elfin cover the vulnerable opening; fire removal and ramp are described without card names. Astral Reef and Skeleton Vice are discussed as opposing metagame cards, not members of this deck, so neither is in core. Lost Charger (2004) and the later Sword of Destiny version are excluded. Validation: era 2003, regular, seed 1, banList {}; 6/6 core copies kept, 0 substituted, 34 game-designed flex slots; legal 40-card result. Risk -0.6 and blocker/removal tastes fit protecting the board and winning through deck exhaustion instead of early shield attacks. No civilization preference needs overriding."
+    },
+    {
+      "personality": "trigger_believer",
+      "id": "hist-trigger-turbo",
+      "name": "トリガーターボ (Shield-trigger turbo)",
+      "era": 2003,
+      "archetype": "trigger-turbo",
+      "source": {
+        "url": "https://dmwiki.net/%E3%80%90%E3%83%88%E3%83%AA%E3%82%AC%E3%83%BC%E3%82%BF%E3%83%BC%E3%83%9C%E3%80%91",
+        "accessed": "2026-10-23",
+        "quote": "いわゆる【青緑リーフ】。"
+      },
+      "countsSourced": false,
+      "core": [
+        {
+          "card": "dm04_002",
+          "n": 1
+        },
+        {
+          "card": "dm04_043",
+          "n": 1
+        },
+        {
+          "card": "dm06_083",
+          "n": 1
+        },
+        {
+          "card": "dm01_106",
+          "n": 1
+        },
+        {
+          "card": "dm01_069",
+          "n": 1
+        },
+        {
+          "card": "dm02_033",
+          "n": 1
+        },
+        {
+          "card": "dm03_042",
+          "n": 1
+        },
+        {
+          "card": "dm02_s02",
+          "n": 1
+        },
+        {
+          "card": "dm02_040",
+          "n": 1
+        },
+        {
+          "card": "dm05_024",
+          "n": 1
+        },
+        {
+          "card": "dm03_035",
+          "n": 1
+        },
+        {
+          "card": "dm01_052",
+          "n": 1
+        },
+        {
+          "card": "dm01_015",
+          "n": 1
+        },
+        {
+          "card": "dm01_027",
+          "n": 1
+        }
+      ],
+      "flex": [
+        {
+          "slots": 3,
+          "role": "draw",
+          "candidates": [
+            {
+              "card": "dm04_002",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 3,
+          "role": "evolution_base",
+          "candidates": [
+            {
+              "card": "dm04_043",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 2,
+          "role": "evolution_base",
+          "candidates": [
+            {
+              "card": "dm06_083",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 3,
+          "role": "ramp",
+          "candidates": [
+            {
+              "card": "dm01_106",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 2,
+          "role": "ramp",
+          "candidates": [
+            {
+              "card": "dm01_069",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 1,
+          "role": "evolution",
+          "candidates": [
+            {
+              "card": "dm02_033",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 2,
+          "role": "defense",
+          "candidates": [
+            {
+              "card": "dm03_042",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 2,
+          "role": "shield_trigger",
+          "candidates": [
+            {
+              "card": "dm05_024",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 3,
+          "role": "shield_trigger",
+          "candidates": [
+            {
+              "card": "dm03_035",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 3,
+          "role": "draw",
+          "candidates": [
+            {
+              "card": "dm01_052",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 1,
+          "role": "shield_trigger",
+          "candidates": [
+            {
+              "card": "dm01_015",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 1,
+          "role": "shield_trigger",
+          "candidates": [
+            {
+              "card": "dm01_027",
+              "w": 1
+            }
+          ]
+        }
+      ],
+      "notes": "The source names archetype cards without an exact decklist. Each n=1 is a minimum implied by inclusion, not an asserted historical one-of. Additional copies and all other cards are explicitly game-designed flex. The period candidate section combines Astral Reef, nature ramp and shield-trigger defense, including Mystic Inscription, Holy Awe, Terror Pit and Aqua Surfer. Crystal Paladin is described as roughly one copy, not an exact fixed count. Use Elegant Lamp for the DM-06/07 variant; Grape Jelly and the post-era twinpact are excluded. Lost Soul and the less-used Dual Fang option are omitted. Flex deliberately emphasizes trigger density; it is not a recovered 40-card tournament list. Validation: era 2003, regular, seed 1, banList {}; 14/14 core copies kept, 0 substituted, 26 game-designed flex slots; legal 40-card result. The archetype is explicitly named for shield triggers. Risk +0.2 and shield-trigger taste fit accepting attacks while using replenishment and ramp to recover."
+    },
+    {
+      "personality": "rush_artisan",
+      "id": "hist-ohinata-fire-light-rush",
+      "name": "大日向速攻 (Ohinata Fire/Light rush)",
+      "era": 2004,
+      "archetype": "ohinata-fire-light-rush",
+      "source": {
+        "url": "https://dmwiki.net/%E3%80%90%E8%B5%A4%E7%99%BD%E9%80%9F%E6%94%BB%E3%80%91",
+        "accessed": "2026-10-23",
+        "quote": "2004年エターナルリーグ"
+      },
+      "countsSourced": true,
+      "core": [
+        {
+          "card": "dm01_100",
+          "n": 3
+        },
+        {
+          "card": "dm09_038",
+          "n": 3
+        },
+        {
+          "card": "dm11_007",
+          "n": 1
+        }
+      ],
+      "flex": [
+        {
+          "slots": 4,
+          "role": "aggro",
+          "candidates": [
+            {
+              "card": "dm10_076",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 3,
+          "role": "aggro",
+          "candidates": [
+            {
+              "card": "dm02_022",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 4,
+          "role": "blocker_hate",
+          "candidates": [
+            {
+              "card": "dm06_033",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 4,
+          "role": "aggro",
+          "candidates": [
+            {
+              "card": "dm06_098",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 4,
+          "role": "blocker_hate",
+          "candidates": [
+            {
+              "card": "dm06_064",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 3,
+          "role": "blocker",
+          "candidates": [
+            {
+              "card": "dm09_037",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 3,
+          "role": "tempo",
+          "candidates": [
+            {
+              "card": "dm01_073",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 4,
+          "role": "removal",
+          "candidates": [
+            {
+              "card": "dm03_051",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 4,
+          "role": "blocker",
+          "candidates": [
+            {
+              "card": "dm04_039",
+              "w": 1
+            }
+          ]
+        }
+      ],
+      "notes": "countsSourced is true only for the seven core copies whose quantities are explicit. All other 33 slots, including source-named Win and Kolt, are game-designed flex. The history section identifies the 2004 Eternal League finalist and gives three precise counts: Blaze Claw 3, Calyute 3 and Yuliana 1. This is a seven-copy fragment of the played list, not a complete decklist. Win is also named historically without a count. Hunnoo is a 2005 release despite being discussed on the evolving archetype page; later origin, hunter and invasion versions are excluded. No fourth Blaze Claw is added, preserving the stated three-copy count. Validation: era 2004, regular, seed 1, banList {}; 7/7 core copies kept, 0 substituted, 33 game-designed flex slots; legal 40-card result. Fire/light matches both preferred civilizations and the named rush specialist. Risk +0.1 fits disciplined cheap attacks with light support rather than the all-in extra-turn finish."
+    },
+    {
+      "personality": "show_off",
+      "id": "hist-alcadeias-angel-command",
+      "name": "白凰精霊デッキ (Hakuoh Holy Spirit / Alcadeias evolution)",
+      "era": 2003,
+      "archetype": "alcadeias-angel-command",
+      "source": {
+        "url": "https://dmwiki.net/DMC-10",
+        "accessed": "2026-10-23",
+        "quote": "2003年12月18日発売。"
+      },
+      "countsSourced": true,
+      "core": [
+        {
+          "card": "dm04_001",
+          "n": 1
+        },
+        {
+          "card": "dm05_006",
+          "n": 2
+        },
+        {
+          "card": "dm06_013",
+          "n": 2
+        },
+        {
+          "card": "dm07_021",
+          "n": 2
+        },
+        {
+          "card": "dm07_022",
+          "n": 1
+        },
+        {
+          "card": "dm06_046",
+          "n": 2
+        },
+        {
+          "card": "dm08_036",
+          "n": 1
+        },
+        {
+          "card": "dm06_071",
+          "n": 3
+        },
+        {
+          "card": "dm06_072",
+          "n": 2
+        },
+        {
+          "card": "dm07_037",
+          "n": 3
+        },
+        {
+          "card": "dm06_073",
+          "n": 3
+        },
+        {
+          "card": "dm06_074",
+          "n": 4
+        },
+        {
+          "card": "dm07_038",
+          "n": 1
+        },
+        {
+          "card": "dm06_075",
+          "n": 4
+        },
+        {
+          "card": "dm08_038",
+          "n": 2
+        },
+        {
+          "card": "dm06_076",
+          "n": 1
+        },
+        {
+          "card": "dm06_077",
+          "n": 4
+        },
+        {
+          "card": "dm08_039",
+          "n": 2
+        }
+      ],
+      "flex": [],
+      "notes": "All 40 core quantities are copied from the source contents table; flex is empty. The source gives the release date and a complete 40-card contents table with individual quantities. This is a historical retail deck, not a claimed tournament-winning list. No listed contents omitted. Era is the year the retail deck entered play; no individual player or tournament is claimed. Validation: era 2003, regular, seed 1, banList {}; 40/40 core copies kept, 0 substituted, 0 game-designed flex slots; legal 40-card result. Alcadeias and large Angel Commands fit evolution, finisher and beater tastes. Risk +0.3 tolerates the flashy retail list with only four evolution bases; its documented weakness is preserved rather than silently repaired."
+    },
+    {
+      "personality": "champion",
+      "id": "hist-mono-water-leaf",
+      "name": "リーフ青単 (Mono-water Astral Reef)",
+      "era": 2003,
+      "archetype": "mono-water-leaf",
+      "source": {
+        "url": "https://dmwiki.net/%E3%80%90%E3%83%AA%E3%83%BC%E3%83%95%E9%9D%92%E5%8D%98%E3%80%91",
+        "accessed": "2026-10-23",
+        "quote": "トップメタ"
+      },
+      "countsSourced": false,
+      "core": [
+        {
+          "card": "dm04_002",
+          "n": 1
+        },
+        {
+          "card": "dm04_043",
+          "n": 1
+        },
+        {
+          "card": "dm06_083",
+          "n": 1
+        },
+        {
+          "card": "dm01_084",
+          "n": 1
+        },
+        {
+          "card": "dm01_083",
+          "n": 1
+        },
+        {
+          "card": "dm01_080",
+          "n": 1
+        },
+        {
+          "card": "dm05_024",
+          "n": 1
+        },
+        {
+          "card": "dm03_042",
+          "n": 1
+        },
+        {
+          "card": "dm02_040",
+          "n": 1
+        },
+        {
+          "card": "dm03_041",
+          "n": 1
+        },
+        {
+          "card": "dm02_s02",
+          "n": 1
+        },
+        {
+          "card": "dm02_024",
+          "n": 1
+        },
+        {
+          "card": "dm03_011",
+          "n": 1
+        },
+        {
+          "card": "dm01_052",
+          "n": 1
+        }
+      ],
+      "flex": [
+        {
+          "slots": 3,
+          "role": "draw",
+          "candidates": [
+            {
+              "card": "dm04_002",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 3,
+          "role": "evolution_base",
+          "candidates": [
+            {
+              "card": "dm04_043",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 3,
+          "role": "evolution_base",
+          "candidates": [
+            {
+              "card": "dm06_083",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 3,
+          "role": "blocker",
+          "candidates": [
+            {
+              "card": "dm01_084",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 2,
+          "role": "aggro",
+          "candidates": [
+            {
+              "card": "dm01_083",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 2,
+          "role": "draw",
+          "candidates": [
+            {
+              "card": "dm01_080",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 3,
+          "role": "shield_trigger",
+          "candidates": [
+            {
+              "card": "dm05_024",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 2,
+          "role": "defense",
+          "candidates": [
+            {
+              "card": "dm03_042",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 1,
+          "role": "removal",
+          "candidates": [
+            {
+              "card": "dm02_040",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 1,
+          "role": "blocker",
+          "candidates": [
+            {
+              "card": "dm03_041",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 1,
+          "role": "finisher",
+          "candidates": [
+            {
+              "card": "dm02_024",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 1,
+          "role": "draw",
+          "candidates": [
+            {
+              "card": "dm03_011",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 1,
+          "role": "draw",
+          "candidates": [
+            {
+              "card": "dm01_052",
+              "w": 1
+            }
+          ]
+        }
+      ],
+      "notes": "The source names archetype cards without an exact decklist. Each n=1 is a minimum implied by inclusion, not an asserted historical one-of. Additional copies and all other cards are explicitly game-designed flex. The historical candidate section names the core and describes pre-restriction dominance. The environment account places Leaf decks in almost the entire Invincible League 2003 final bracket. This is the mono-water archetype, not a claim to reproduce the winning splash-color list. Choose the DM-06/07 pool with Elegant Lamp, not December Grape Jelly. Off-color trigger variants and all later modern candidates are omitted. No original full counted list was found. Validation: era 2003, regular, seed 1, banList {}; 14/14 core copies kept, 0 substituted, 26 game-designed flex slots; legal 40-card result. The champion has no civilization/label preference and risk 0. A documented dominant deck with draw, blockers and unblockable evolution finishers fits flexible, competent play."
+    },
+    {
+      "personality": "strict_master",
+      "id": "hist-light-water-guardian-control",
+      "name": "紺碧の守護聖天デッキ (Guardian Blue / Light-Water control)",
+      "era": 2004,
+      "archetype": "light-water-guardian-control",
+      "source": {
+        "url": "https://dmwiki.net/DMC-16",
+        "accessed": "2026-10-23",
+        "quote": "2004年8月7日発売。"
+      },
+      "countsSourced": true,
+      "core": [
+        {
+          "card": "dm09_001",
+          "n": 1
+        },
+        {
+          "card": "dm08_007",
+          "n": 1
+        },
+        {
+          "card": "dm01_015",
+          "n": 1
+        },
+        {
+          "card": "dm10_014",
+          "n": 2
+        },
+        {
+          "card": "dm10_042",
+          "n": 1
+        },
+        {
+          "card": "dm10_043",
+          "n": 2
+        },
+        {
+          "card": "dm02_023",
+          "n": 2
+        },
+        {
+          "card": "dm08_036",
+          "n": 2
+        },
+        {
+          "card": "dm10_074",
+          "n": 2
+        },
+        {
+          "card": "dm10_072",
+          "n": 3
+        },
+        {
+          "card": "dm09_037",
+          "n": 3
+        },
+        {
+          "card": "dm01_078",
+          "n": 3
+        },
+        {
+          "card": "dm01_076",
+          "n": 4
+        },
+        {
+          "card": "dm08_026",
+          "n": 1
+        },
+        {
+          "card": "dm01_086",
+          "n": 2
+        },
+        {
+          "card": "dm08_043",
+          "n": 3
+        },
+        {
+          "card": "dm06_085",
+          "n": 3
+        },
+        {
+          "card": "dm10_061",
+          "n": 2
+        },
+        {
+          "card": "dm10_062",
+          "n": 2
+        }
+      ],
+      "flex": [],
+      "notes": "All 40 core quantities are copied from the source contents table; flex is empty. The source gives the release date and a complete 40-card contents table with individual quantities. This is a historical retail deck, not a claimed tournament-winning list. No listed contents omitted. Era is the year the retail deck entered play; no individual player or tournament is claimed. Validation: era 2004, regular, seed 1, banList {}; 40/40 core copies kept, 0 substituted, 0 game-designed flex slots; legal 40-card result. Light/water exactly matches civilization tastes. Defensive Guardians, tap/bounce interaction and Diamond Cutter suit blocker, removal and defense preferences at risk -0.4. Its guarded development differs from the show-off Angel Command list."
+    },
+    {
+      "personality": "shop_keeper",
+      "id": "hist-early-light-nature-beatdown",
+      "name": "白緑ビートダウン (Early Light/Nature beatdown)",
+      "era": 2002,
+      "archetype": "early-light-nature-beatdown",
+      "source": {
+        "url": "https://dmwiki.net/%E3%80%90%E7%99%BD%E7%B7%91%E3%83%93%E3%83%BC%E3%83%88%E3%83%80%E3%82%A6%E3%83%B3%E3%80%91",
+        "accessed": "2026-10-23",
+        "quote": "デュエル・マスターズ創成期"
+      },
+      "countsSourced": false,
+      "core": [
+        {
+          "card": "dm01_s10",
+          "n": 1
+        },
+        {
+          "card": "dm01_001",
+          "n": 1
+        },
+        {
+          "card": "dm01_106",
+          "n": 1
+        },
+        {
+          "card": "dm04_024",
+          "n": 1
+        }
+      ],
+      "flex": [
+        {
+          "slots": 2,
+          "role": "finisher",
+          "candidates": [
+            {
+              "card": "dm01_s10",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 2,
+          "role": "blocker",
+          "candidates": [
+            {
+              "card": "dm01_001",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 3,
+          "role": "ramp",
+          "candidates": [
+            {
+              "card": "dm01_106",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 3,
+          "role": "draw",
+          "candidates": [
+            {
+              "card": "dm04_024",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 4,
+          "role": "blocker",
+          "candidates": [
+            {
+              "card": "dm01_076",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 4,
+          "role": "blocker",
+          "candidates": [
+            {
+              "card": "dm04_039",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 4,
+          "role": "ramp",
+          "candidates": [
+            {
+              "card": "dm01_069",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 4,
+          "role": "tempo",
+          "candidates": [
+            {
+              "card": "dm01_073",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 4,
+          "role": "shield_trigger",
+          "candidates": [
+            {
+              "card": "dm01_015",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 4,
+          "role": "shield_trigger",
+          "candidates": [
+            {
+              "card": "dm01_039",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "slots": 2,
+          "role": "shield_trigger",
+          "candidates": [
+            {
+              "card": "dm01_110",
+              "w": 1
+            }
+          ]
+        }
+      ],
+      "notes": "The source names archetype cards without an exact decklist. Each n=1 is a minimum implied by inclusion, not an asserted historical one-of. Additional copies and all other cards are explicitly game-designed flex. The source dates the archetype to the beginning of the game, names Deathblade Beetle and Gran Gure as early finishers, Bronze-Arm Tribe as ramp, and Mist Rias as draw. DM-04 dates Mist Rias to December 2002, so this selects late 2002, not the launch-month card pool. Birthday Prayer and Petrova (2004) are excluded. Astral Reef is mentioned as an external metagame event, not a member. The observation that even four Mist Rias could be inconsistent is not treated as a universally fixed list count. Validation: era 2002, regular, seed 1, banList {}; 4/4 core copies kept, 0 substituted, 36 game-designed flex slots; legal 40-card result. Light/nature, draw and ramp directly match the helpful shopkeeper at neutral risk. Flex adds era-legal shield triggers to reflect the remaining taste; their selection and quantities are game design."
+    }
+  ]
+}
