@@ -154,8 +154,3 @@ body.home{background:var(--paper);overflow-x:clip}
 @media (min-width:981px){
   .home .intro{position:sticky;top:28px;z-index:5}
 }
-
-/* Software row has two cards: start in the middle column so the empty slot is on the left */
-@media (min-width:761px){
-  .index-s a:first-child{grid-column:2}
-}
