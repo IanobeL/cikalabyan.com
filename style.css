@@ -1,9 +1,9 @@
 html{color-scheme:light}body{margin:0}img{max-width:100%;filter:saturate(.75)}[hidden]{display:none!important}
 
-/* KAMI Sumi Paper: cornsilk paper, sumi-green ink, sage hairlines, one burnt-orange seal colour.
+/* KAMI Sumi Paper: bone-white paper, sumi-green ink, sage hairlines, one burnt-orange seal colour.
    Tokens and rules: KAMI design system (project/README.md). One light theme by design. */
 :root{
-  --paper:#fefae0; --paper-outer:#e7e4d8; --ink:#243826; --muted:#54614a;
+  --paper:#f9f6ee; --paper-outer:#e7e4d8; --ink:#243826; --muted:#54614a;
   --sage:#b5c99b; --sage-fill:#b5c99b40; --sage-hover:#b5c99b70; --control-border:#899572;
   --orange:#b25b1d; --orange-area:#b25b1d47; --dot-a:#606c381a; --dot-b:#606c3812;
   --font-mincho:"Yu Mincho",YuMincho,"Shippori Mincho","Noto Serif JP",Georgia,serif;
@@ -15,10 +15,7 @@ html{color-scheme:light}body{margin:0}img{max-width:100%;filter:saturate(.75)}[h
 
 *{box-sizing:border-box}
 body{
-  background:
-    radial-gradient(circle at 3px 3px,var(--dot-a) 1px,transparent 1.4px) 0 0/7px 7px,
-    radial-gradient(circle at 9px 10px,var(--dot-b) 1px,transparent 1.4px) 0 0/13px 11px,
-    var(--paper);
+  background:var(--paper);
   color:var(--ink);font-family:var(--font-ui);font-size:14px;line-height:1.55;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px}
 .wrap{max-width:1060px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
@@ -62,6 +59,8 @@ p{margin:0}
 .index .no{font-family:var(--font-ui);font-size:11px;letter-spacing:.12em;color:var(--orange)}
 .index .t{font-family:var(--font-ui);font-weight:500;font-size:14px;line-height:1.3}
 .index .d{font-size:13px;line-height:1.4;color:var(--muted)}
+.index .host{font-family:var(--font-ui);font-size:12px;line-height:1.3;color:var(--muted);margin-top:auto;padding-top:4px;overflow-wrap:anywhere}
+.index a:hover .host{color:var(--orange)}
 .index .thumb{display:block;aspect-ratio:16/10;overflow:hidden;border:1px solid var(--sage);margin-bottom:6px;background:var(--paper-outer)}
 .index .thumb.ph{display:grid;place-items:center;font-family:var(--font-ui);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-style:dashed}
 .index .thumb img{display:block;width:100%;height:100%;object-fit:cover}
@@ -145,15 +144,11 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   .id h1 br{display:none}
 }
 
-/* Homepage: the cream dotted paper stops under the hero band; the rest is bone white.
-   On wide screens the band stays pinned for 200px of scrolling, then scrolls away. */
-body.home{background:#f9f6ee;overflow-x:clip}
+/* Homepage: uniform bone-white paper across hero and body.
+   On wide screens the hero band stays pinned for 200px of scrolling, then scrolls away. */
+body.home{background:var(--paper);overflow-x:clip}
 .home .intro{position:relative;margin-bottom:14px;padding-block:20px}
-.home .intro::before{content:"";position:absolute;z-index:-1;top:-28px;bottom:-22px;left:50%;width:100vw;margin-left:-50vw;
-  background:
-    radial-gradient(circle at 3px 3px,#606c380e 1px,transparent 1.4px) 0 0/7px 7px,
-    radial-gradient(circle at 9px 10px,#606c3809 1px,transparent 1.4px) 0 0/13px 11px,
-    #faf7ea}
+.home .intro::before{content:"";position:absolute;z-index:-1;top:-28px;bottom:-22px;left:50%;width:100vw;margin-left:-50vw;background:var(--paper)}
 .home .hero-track{display:flow-root;margin-bottom:-200px}
 .home .hero-after{height:200px}
 @media (min-width:981px){
