@@ -10,9 +10,24 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="home">
-<div class="wrap">
-<div class="hero-track">
-<section class="intro" aria-label="About">
+<div class="tuck-bar" id="tuckbar" aria-hidden="true">
+  <div class="tuck-inner">
+    <a class="tuck-id" href="#top" aria-label="Back to top">
+      <img src="img/profile/gaku.png" width="606" height="700" alt="">
+      <span>Cikal Abyan Nur</span>
+    </a>
+    <nav class="tuck-roles" aria-label="Active role by section">
+      <span class="label">Current role</span>
+      <a class="role" data-role="architect" href="#sec-arc">Architect</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a class="role" data-role="linguistic" href="#sec-hosted">Linguistic Mentor</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a class="role" data-role="engineer" href="#sec-other">Engineer</a>
+    </nav>
+  </div>
+</div>
+<div class="wrap" id="top">
+<section class="intro" id="intro" aria-label="About">
   <header class="head">
     <div class="logo" aria-hidden="true"><img src="img/profile/gaku.png" width="606" height="700" alt=""></div>
     <h1><span>Cikal</span><span>Abyan</span><span>Nur</span></h1>
@@ -20,7 +35,7 @@
   <div class="intro-text">
     <p class="lede">Architectural designer specialising in hospitals. I design buildings and landscapes, simulate how they perform (evacuation, energy, acoustics) and write the software that makes the work faster. I lived in Tokushima, Japan, for four years.</p>
     <dl class="facts">
-      <div><dt class="label">Current role</dt><dd>Architect, Linguistic Mentor, Engineer</dd></div>
+      <div><dt class="label">Current role</dt><dd class="roles-inline"><span class="role" data-role="architect">Architect</span><span class="sep">, </span><span class="role" data-role="linguistic">Linguistic Mentor</span><span class="sep">, </span><span class="role" data-role="engineer">Engineer</span></dd></div>
       <div><dt class="label">Language</dt><dd>Japanese, Indonesian, HTML, PowerShell, CAD, Graphic Design, BIM, Grasshopper</dd></div>
     </dl>
   </div>
@@ -28,10 +43,8 @@
     <img src="img/profile/presenting.jpg" width="1600" height="1280" alt="Cikal Abyan presenting architectural models to a group of visitors in an exhibition hall">
   </figure>
 </section>
-<div class="hero-after" aria-hidden="true"></div>
-</div>
 
-<section class="series" aria-labelledby="ser-s">
+<section class="series" id="sec-arc" data-role-section="architect" aria-labelledby="ser-s">
   <div class="series-head"><h2 id="ser-s">Project</h2></div>
   <nav class="index" aria-label="Architecture projects">
     <a href="final-project/"><span class="thumb"><img src="img/final-project/aerial-model.jpg" width="1600" height="1200" loading="lazy" alt=""></span><span class="no">A-01</span><span class="t">Neither Breakwater nor an Island</span><span class="d">Final project: breakwater, island and tourism hub as one object. AYDA Grand Finalist.</span></a>
@@ -40,7 +53,7 @@
   </nav>
 </section>
 
-<section class="series" aria-labelledby="ser-h">
+<section class="series" id="sec-hosted" data-role-section="linguistic" aria-labelledby="ser-h">
   <div class="series-head"><h2 id="ser-h">Hosted on cikalabyan.com</h2><span class="label">Live apps · direct links</span></div>
   <nav class="index" aria-label="Live hosted web apps on cikalabyan.com">
     <a href="https://jlpt.cikalabyan.com" target="_blank" rel="noopener"><span class="thumb"><img src="img/hosts/jlpt.jpg" width="1280" height="800" loading="lazy" alt="KEBUN JLPT student portal"></span><span class="no">H-01</span><span class="t">KEBUN JLPT</span><span class="d">Timed N5–N1 mock-exam and quiz portal for Japanese learners.</span><span class="host">jlpt.cikalabyan.com ↗</span></a>
@@ -52,7 +65,7 @@
   </nav>
 </section>
 
-<section class="series" aria-labelledby="ser-o">
+<section class="series" id="sec-other" data-role-section="engineer" aria-labelledby="ser-o">
   <div class="series-head"><h2 id="ser-o">Other Project</h2></div>
   <nav class="index" aria-label="Other projects">
     <a href="acoustics/"><span class="thumb"><img src="img/acoustics/kami-ui.jpg" width="1059" height="832" loading="lazy" alt=""></span><span class="no">S-01</span><span class="t">KAMI · Room Acoustic Calibration</span><span class="d">REW measurements turned into conservative EQ correction profiles. Python and SQLite.</span></a>
@@ -81,6 +94,33 @@ document.getElementById('copybtn').addEventListener('click',function(){
   function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('mail'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected';}
   try{navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';},sel);}catch(e){sel();}
 });
+(function(){
+  var body=document.body,intro=document.getElementById('intro'),bar=document.getElementById('tuckbar');
+  var secs=[
+    {role:'architect',el:document.getElementById('sec-arc')},
+    {role:'linguistic',el:document.getElementById('sec-hosted')},
+    {role:'engineer',el:document.getElementById('sec-other')}
+  ];
+  function sync(){
+    var tucked=intro.getBoundingClientRect().bottom<=24;
+    body.classList.toggle('is-tucked',tucked);
+    bar.setAttribute('aria-hidden',tucked?'false':'true');
+    if(!tucked){delete body.dataset.activeRole;return;}
+    var atBottom=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-40;
+    var active='architect';
+    if(atBottom){active='engineer';}
+    else{
+      var line=Math.max(120,window.innerHeight*0.34);
+      for(var i=0;i<secs.length;i++){
+        if(secs[i].el&&secs[i].el.getBoundingClientRect().top<=line) active=secs[i].role;
+      }
+    }
+    body.dataset.activeRole=active;
+  }
+  window.addEventListener('scroll',sync,{passive:true});
+  window.addEventListener('resize',sync,{passive:true});
+  sync();
+})();
 </script>
 </body>
 </html>

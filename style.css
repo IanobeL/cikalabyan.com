@@ -151,12 +151,56 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 }
 
 /* Homepage: uniform bone-white paper across hero and body.
-   On wide screens the profile stays pinned until reaching Hosted on cikalabyan.com, then tucks away. */
+   When the full profile scrolls out of view, a slim tucked bar slides in and highlights
+   the role matching the active section (Architect -> Project, Linguistic Mentor -> Hosted, Engineer -> Other Project). */
+html{scroll-behavior:smooth}
 body.home{background:var(--paper);overflow-x:clip}
-.home .intro{position:relative;margin-bottom:14px;padding-block:20px}
-.home .intro::before{content:"";position:absolute;z-index:-1;top:-48px;bottom:-22px;left:50%;width:100vw;margin-left:-50vw;background:var(--paper)}
-.home .hero-track{display:flow-root;margin-bottom:-394px}
-.home .hero-after{height:394px}
-@media (min-width:981px){
-  .home .intro{position:sticky;top:28px;z-index:5}
+.home .intro{position:relative;padding-block:20px 14px}
+.home .series[data-role-section]{scroll-margin-top:76px}
+
+.tuck-bar{
+  position:fixed;top:0;left:0;right:0;z-index:20;
+  background:rgba(249,246,238,.94);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--sage);
+  transform:translateY(-105%);opacity:0;pointer-events:none;
+  transition:transform .24s ease,opacity .2s ease;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+body.is-tucked .tuck-bar{transform:translateY(0);opacity:1;pointer-events:auto}
+.tuck-inner{
+  max-width:1060px;margin:0 auto;min-height:54px;padding-block:8px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+}
+.tuck-id{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.tuck-id img{display:block;width:26px;height:30px;object-fit:contain;mix-blend-mode:multiply;filter:none}
+.tuck-id span{font-family:var(--font-mincho);font-weight:600;font-size:15px;letter-spacing:.14em;text-transform:uppercase}
+.tuck-id:hover span{color:var(--orange)}
+
+.tuck-roles{display:inline-flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tuck-roles .label{margin-right:4px}
+.tuck-roles .role{
+  text-decoration:none;font-family:var(--font-ui);font-size:13.5px;color:var(--ink);
+  padding-bottom:2px;border-bottom:1.5px solid transparent;
+  transition:opacity .2s ease,color .2s ease,border-color .2s ease;
+}
+.tuck-roles .sep{color:var(--sage);transition:opacity .2s ease}
+.roles-inline .role,.roles-inline .sep{transition:opacity .2s ease,color .2s ease}
+
+/* Active role emphasis when tucked: matching role stays crisp, other two roles dim */
+body.is-tucked[data-active-role] .role{opacity:.26}
+body.is-tucked[data-active-role] .sep{opacity:.3}
+body.is-tucked[data-active-role="architect"] .role[data-role="architect"],
+body.is-tucked[data-active-role="linguistic"] .role[data-role="linguistic"],
+body.is-tucked[data-active-role="engineer"] .role[data-role="engineer"]{
+  opacity:1;color:var(--ink);font-weight:500;border-bottom-color:var(--orange);
+}
+.tuck-roles .role:hover{opacity:1;color:var(--orange)}
+
+@media (max-width:640px){
+  .tuck-inner{gap:6px 14px;padding-block:8px}
+  .tuck-roles .label{display:none}
+  .tuck-roles{gap:7px}
+  .tuck-roles .role{font-size:12.5px}
 }
