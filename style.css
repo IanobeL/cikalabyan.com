@@ -151,12 +151,12 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 }
 
 /* Homepage: uniform bone-white paper across hero and body.
-   On wide screens the hero band stays pinned for 200px of scrolling, then scrolls away. */
+   On wide screens the profile stays pinned until reaching Hosted on cikalabyan.com, then tucks away. */
 body.home{background:var(--paper);overflow-x:clip}
 .home .intro{position:relative;margin-bottom:14px;padding-block:20px}
-.home .intro::before{content:"";position:absolute;z-index:-1;top:-28px;bottom:-22px;left:50%;width:100vw;margin-left:-50vw;background:var(--paper)}
-.home .hero-track{display:flow-root;margin-bottom:-200px}
-.home .hero-after{height:200px}
+.home .intro::before{content:"";position:absolute;z-index:-1;top:-48px;bottom:-22px;left:50%;width:100vw;margin-left:-50vw;background:var(--paper)}
+.home .hero-track{display:flow-root;margin-bottom:-394px}
+.home .hero-after{height:394px}
 @media (min-width:981px){
   .home .intro{position:sticky;top:28px;z-index:5}
 }
