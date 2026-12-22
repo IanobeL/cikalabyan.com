@@ -6,7 +6,7 @@ html{color-scheme:light}body{margin:0}img{max-width:100%;filter:saturate(.75)}[h
   --paper:#f9f6ee; --paper-outer:#e7e4d8; --ink:#243826; --muted:#54614a;
   --sage:#b5c99b; --sage-fill:#b5c99b40; --sage-hover:#b5c99b70; --control-border:#899572;
   --orange:#b25b1d; --orange-area:#b25b1d47; --dot-a:#606c381a; --dot-b:#606c3812;
-  --font-mincho:"Yu Mincho",YuMincho,"Shippori Mincho","Noto Serif JP",Georgia,serif;
+  --font-mincho:"Cormorant Garamond","Yu Mincho",YuMincho,Georgia,serif;
   --font-ui:Bahnschrift,Barlow,"Segoe UI",sans-serif;
   --font-doc:var(--font-ui); /* one typeface for content: Bahnschrift, two styles (14px ink, 13px muted) */
   /* aliases used by the inline SVG diagrams */
@@ -28,10 +28,10 @@ p{margin:0}
 .mono{font-family:var(--font-ui);font-variant-numeric:tabular-nums}
 
 /* Logo + name: Col 1 of the 3-column hero grid */
-.head{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:16px;align-items:stretch;min-width:0}
-.logo{position:relative;min-height:180px}
-.logo img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:left center;mix-blend-mode:multiply;filter:none}
-.head h1{display:flex;flex-direction:column;justify-content:space-between;padding-block:18px;font-family:var(--font-mincho);font-weight:600;font-size:clamp(24px,2.6vw,30px);line-height:1.15;letter-spacing:.14em;text-transform:uppercase}
+.head{display:grid;grid-template-columns:142px minmax(0,1fr);gap:20px;align-items:center;min-width:0}
+.logo{position:relative;width:142px;height:142px;min-height:0;align-self:center}
+.logo img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;filter:none;transform:rotate(-2deg)}
+.head h1{display:flex;flex-direction:column;justify-content:center;gap:3px;padding-block:4px;font-family:var(--font-mincho);font-weight:600;font-size:clamp(40px,3.6vw,48px);line-height:.94;letter-spacing:.015em;text-transform:none}
 
 /* Intro: 3 equal columns aligned with the 3-column project grid below */
 .intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
@@ -80,7 +80,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;paddi
 
 /* Project pages */
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--sage);font-family:var(--font-ui);font-size:12px}
-.topbar a{text-decoration:none;font-family:var(--font-mincho);font-weight:600;font-size:16px;letter-spacing:.14em;text-transform:uppercase}
+.topbar a{text-decoration:none;font-family:var(--font-mincho);font-weight:600;font-size:20px;letter-spacing:.02em;text-transform:none}
 .topbar a:hover{color:var(--orange)}
 .sheet{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:40px}
 .sheet-body{display:flex;flex-direction:column;gap:22px;min-width:0}
@@ -139,22 +139,32 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 @media (max-width:980px){
   .intro{grid-template-columns:1fr;gap:22px}
   .head{grid-template-columns:120px auto;justify-content:start;gap:18px}
-  .logo{width:120px;height:140px;min-height:0}
-  .head h1{padding-block:8px;font-size:26px}
+  .logo{width:120px;height:120px;min-height:0}
+  .head h1{padding-block:4px;font-size:38px}
   .portrait{min-height:0;aspect-ratio:5/4;max-width:480px}
 }
 
 @media (max-width:560px){
   .head{grid-template-columns:96px minmax(0,1fr);gap:14px}
-  .logo{width:96px;height:112px}
-  .head h1{padding-block:4px;font-size:22px}
+  .logo{width:96px;height:96px}
+  .head h1{padding-block:2px;font-size:32px}
 }
 
-/* Homepage: uniform bone-white paper across hero and body.
+/* Homepage: uniform bone-white paper across hero and body, with centered 10% 学 brush watermark.
    When the full profile scrolls out of view, a slim tucked bar slides in and highlights
    the role matching the active section (Architect -> Project, Linguistic Mentor -> Hosted, Engineer -> Other Project). */
 html{scroll-behavior:smooth}
-body.home{background:var(--paper);overflow-x:clip}
+body.home{position:relative;background:var(--paper);overflow-x:clip}
+body.home::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:url("img/profile/gaku.png");
+  background-repeat:no-repeat;
+  background-position:50% 42%;
+  background-size:min(86vh,760px,92vw) auto;
+  opacity:.10;
+  mix-blend-mode:multiply;
+}
+body.home .wrap{position:relative;z-index:1}
 .home .intro{position:relative;padding-block:20px 14px}
 .home .series[data-role-section]{scroll-margin-top:76px}
 
@@ -174,8 +184,8 @@ body.is-tucked .tuck-bar{transform:translateY(0);opacity:1;pointer-events:auto}
   display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
 }
 .tuck-id{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
-.tuck-id img{display:block;width:26px;height:30px;object-fit:contain;mix-blend-mode:multiply;filter:none}
-.tuck-id span{font-family:var(--font-mincho);font-weight:600;font-size:15px;letter-spacing:.14em;text-transform:uppercase}
+.tuck-id img{display:block;width:28px;height:28px;object-fit:contain;mix-blend-mode:multiply;filter:none;transform:rotate(-2deg)}
+.tuck-id span{font-family:var(--font-mincho);font-weight:600;font-size:20px;letter-spacing:.02em;text-transform:none}
 .tuck-id:hover span{color:var(--orange)}
 
 .tuck-roles{display:inline-flex;align-items:baseline;gap:10px;flex-wrap:wrap}
