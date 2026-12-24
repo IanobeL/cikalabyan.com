@@ -24,6 +24,10 @@
       <p class="sub">Personal project · working name RoomTune</p>
     </div>
     <p>A microphone in a small room records a coloured sound: the room's resonances boost some frequencies and the mic adds its own curve. KAMI takes a REW frequency-response measurement, finds the peaks and nulls, and writes an EQ correction profile that flattens the response. The approach is conservative and cut-first: it removes problem peaks before it adds anything back.</p>
+    <figure class="photo">
+      <img src="../img/acoustics/kami-graph.jpg" width="1192" height="936" alt="KAMI window with a frequency graph: the measured response is a dashed line, the active EQ curve is orange, and two markers limit the correction to 100 Hz to 5 kHz">
+      <figcaption>KAMI Alpha 0.5.0 · dashed: measured response · orange: active EQ</figcaption>
+    </figure>
     <div class="figs">
       <div class="fig"><b>±6 dB</b><span>gain limit on every correction</span></div>
       <div class="fig"><b>2</b><span>correction algorithms</span></div>
@@ -66,23 +70,22 @@
         <h3>Next</h3>
         <ul>
           <li>Validate the profiles in real CurveEQ and Cubase sessions, in several rooms.</li>
-          <li>Package it as a desktop app; real-time audio comes later.</li>
+          <li>Test the VST3 plugin, now Alpha 0.5.0, with real microphones.</li>
         </ul>
         <div class="chips"><span class="chip">Python</span><span class="chip">SQLite</span><span class="chip">REW</span><span class="chip">Sep 2026</span></div>
       </div>
     </div>
-    <p class="note">Placeholder: before-and-after frequency-response screenshots will go here.</p>
   </div>
   <aside class="side">
     <div><span class="sheetno">S-01</span></div>
     <div><span class="label">Role</span><strong>Designer &amp; developer</strong></div>
     <div><span class="label">Duration</span><strong>1 month</strong></div>
-    <div><span class="label">Output</span><strong>CLI, local web UI, EQ profiles</strong></div>
+    <div><span class="label">Output</span><strong>CLI, local web UI, EQ profiles, VST3 plugin (alpha)</strong></div>
   </aside>
 </section>
 
 <nav class="pager" aria-label="More projects"><a href="../rusun-itb/"><span class="label">← A-03</span><span class="t">Playful Living</span></a><a href="../final-project/"><span class="label">A-01 →</span><span class="t">Neither Breakwater nor an Island</span></a></nav>
-<footer>Cikal Abyan · Jakarta, Indonesia · October 2026</footer>
+<footer><span>Cikal Abyan · Jakarta, Indonesia · December 2026</span><span><a href="https://github.com/IanobeL" target="_blank" rel="me noopener">github.com/IanobeL ↗</a></span></footer>
 </div>
 </body>
 </html>
