@@ -27,23 +27,24 @@ p{margin:0}
 .label{font-family:var(--font-ui);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .mono{font-family:var(--font-ui);font-variant-numeric:tabular-nums}
 
-/* Hero: one low band. The cap line of "Cikal" and the baseline of "Nur" set the top and
-   bottom edge for the logo, the text and the photo. Columns match the project grid below. */
+/* Logo + name: Col 1 of the 3-column hero grid */
+.head{display:grid;grid-template-columns:142px minmax(0,1fr);gap:20px;align-items:center;min-width:0}
+.logo{position:relative;width:142px;height:142px;min-height:0;align-self:center}
+.logo img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;filter:none;transform:rotate(-2deg)}
+.head h1{display:flex;flex-direction:column;justify-content:center;gap:3px;padding-block:4px;font-family:var(--font-mincho);font-weight:600;font-size:clamp(40px,3.6vw,48px);line-height:.94;letter-spacing:.015em;text-transform:none}
+
+/* Intro: 3 equal columns aligned with the 3-column project grid below */
 .intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
-.head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:stretch;min-width:0}
-.logo{position:relative;height:100%;aspect-ratio:1}
-.logo img{position:absolute;inset:-6.9%;display:block;width:113.8%;height:113.8%;max-width:none;object-fit:contain;mix-blend-mode:multiply;filter:none;transform:rotate(-2deg)}
-.head h1{align-self:center;font-family:var(--font-mincho);font-weight:600;font-size:58px;line-height:1;letter-spacing:.005em;text-box:trim-both cap alphabetic}
-.head h1 span{display:block}
-.intro-text{display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-width:0}
-.lede{font-family:var(--font-ui);font-size:13.5px;line-height:1.42;text-box:trim-both cap alphabetic}
-.facts{margin:0}
-.facts div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:baseline;padding-top:10px;border-top:1px solid var(--sage)}
-.facts dd{margin:0;font-family:var(--font-ui);font-size:12.5px;line-height:1.36;text-box:trim-both cap alphabetic}
+.intro-text{display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-width:0}
+.lede{font-family:var(--font-ui);font-size:14px;line-height:1.52;text-align:left}
+.facts{display:grid;margin:0}
+.facts div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid var(--sage)}
+.facts div:last-child{border-bottom:1px solid var(--sage)}
+.facts dd{margin:0;font-family:var(--font-ui);font-size:13.5px;line-height:1.45}
 .copy{display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap}
 .copy button{height:32px;padding:0 12px;border:1px solid var(--control-border);border-radius:3px;background:var(--sage-fill);color:var(--ink);font:12px/1 var(--font-ui);cursor:pointer}
 .copy button:hover{background:var(--sage-hover)}
-.portrait{margin:0;position:relative;width:100%;align-self:stretch;overflow:hidden}
+.portrait{margin:0;position:relative;width:100%;min-height:240px;align-self:stretch;overflow:hidden}
 .portrait img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 55%;border:1px solid var(--sage);opacity:.88}
 
 /* Project index: rows between sage rules, no cards */
@@ -134,18 +135,32 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:16px;fl
 .awards .res{text-align:right;color:var(--muted);font-size:13px;font-weight:400}
 
 @media (max-width:980px){
-  .intro{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 24px}
-  .portrait{grid-column:1/-1;grid-row:2;aspect-ratio:3/1}
-  .portrait img{object-position:center 32%}
+  .intro{grid-template-columns:1fr;gap:22px}
+  .head{grid-template-columns:120px auto;justify-content:start;gap:18px}
+  .logo{width:120px;height:120px;min-height:0}
+  .head h1{padding-block:4px;font-size:38px}
+  .portrait{min-height:0;aspect-ratio:5/4;max-width:480px}
 }
 
-@media (max-width:700px){
-  .intro{grid-template-columns:minmax(0,1fr)}
-  .portrait{grid-row:auto;aspect-ratio:2/1}
-  .portrait img{object-position:center 55%}
-  .lede{font-size:14px;line-height:1.5}
-  .facts dd{font-size:13px;line-height:1.45}
-  .intro-text{gap:16px}
+@media (max-width:560px){
+  .head{grid-template-columns:96px minmax(0,1fr);gap:14px}
+  .logo{width:96px;height:96px}
+  .head h1{padding-block:2px;font-size:32px}
+}
+
+/* Desktop hero: one band, 142px high (the logo height). Cap line of "Cikal" = top edge,
+   baseline of "Nur" = bottom edge, for logo, text and photo. Font sizes stay as above;
+   the text column is wider and the photo is cropped to make it fit. */
+@media (min-width:981px){
+  .intro{grid-template-columns:calc((100% - 48px)/3) 440px minmax(0,1fr);height:176px}
+  .head{align-items:stretch}
+  .logo img{position:absolute;inset:-6.9%;width:113.8%;height:113.8%;max-width:none}
+  .head h1{display:block;align-self:start;padding:0;line-height:calc(71px - .315em);text-box:trim-both cap alphabetic}
+  .head h1 span{display:block}
+  .lede{text-box:trim-both cap alphabetic}
+  .facts div:last-child{padding-bottom:0;border-bottom:0}
+  .facts dd{text-box:trim-end cap alphabetic}
+  .portrait{min-height:0}
 }
 
 /* Every page: uniform bone-white paper with the centered 10% 学 brush watermark. Homepage:
